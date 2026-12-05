@@ -20,6 +20,11 @@
 .meal-translation{border-top:1px solid #e5d8d3;margin-top:8px;padding-top:7px;font-style:italic}
 .meal-option:has(input:checked){border-color:var(--ink);background:#f7e9eb;box-shadow:inset 0 0 0 1px var(--ink)}
 .meal-option:focus-within{outline:2px solid #947b45;outline-offset:2px}
+
+.required-field::after{content:" *";color:var(--ink);font-weight:bold}
+.required-note{font-size:13px;color:var(--ink);margin:14px 0 6px}
+.meal-group.incomplete legend{color:#832B47;font-weight:600}
+.meal-group.incomplete .meal-option{border-color:#832B47}
 </style>
 </head>
 <body>
@@ -43,14 +48,15 @@
 <p id="rsvp-desc">Confirm your attendance and choose your wedding breakfast.</p>
 <div class="demo" id="private-note">Only guests listed on your private invitation can reply here.</div>
 <form id="form">
-<label for="guest">Your name</label><select id="guest" required><option value="">Please select</option></select>
-<label for="attendance">Will you be joining us?</label><select id="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select>
+<p class="required-note" id="required-note">Fields marked * are required.</p>
+<label class="required-field" for="guest">Your name</label><select id="guest" required><option value="">Please select</option></select>
+<label class="required-field" for="attendance">Will you be joining us?</label><select id="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select>
 <p id="child-note" class="demo" hidden>The children’s menu is still being finalised. Please check back before accepting for a child.</p>
 <fieldset id="food" hidden>
-<fieldset class="meal-group" id="starter-group"><legend id="starter-legend">Starter</legend><div id="starter" class="meal-options"></div></fieldset>
-<fieldset class="meal-group" id="course-group"><legend id="course-legend">Main course</legend><div id="course" class="meal-options"></div></fieldset>
-<fieldset class="meal-group" id="dessert-group"><legend id="dessert-legend">Dessert</legend><div id="dessert" class="meal-options"></div></fieldset>
-<label for="diet">Dietary requirements or allergies</label><textarea id="diet" maxlength="1000" rows="2" placeholder="Optional"></textarea>
+<fieldset class="meal-group" id="starter-group"><legend class="required-field" id="starter-legend">Starter</legend><div id="starter" class="meal-options"></div></fieldset>
+<fieldset class="meal-group" id="course-group"><legend class="required-field" id="course-legend">Main course</legend><div id="course" class="meal-options"></div></fieldset>
+<fieldset class="meal-group" id="dessert-group"><legend class="required-field" id="dessert-legend">Dessert</legend><div id="dessert" class="meal-options"></div></fieldset>
+<label for="diet">Dietary requirements or allergies (optional)</label><textarea id="diet" maxlength="1000" rows="2" placeholder="Optional"></textarea>
 </fieldset>
 <p class="status" id="status" aria-live="polite"></p>
 <button type="submit" id="submit">Submit my RSVP</button>
@@ -86,7 +92,8 @@ function applyLanguage(){
   setText('#starter-legend','Starter','Előétel');
   setText('#course-legend','Main course','Főétel');
   setText('#dessert-legend','Dessert','Desszert');
-  setText('label[for="diet"]','Dietary requirements or allergies','Étrendi igények vagy allergiák');
+  setText('label[for="diet"]','Dietary requirements or allergies (optional)','Étrendi igények vagy allergiák (nem kötelező)');
+  setText('#required-note','Fields marked * are required.','A *-gal jelölt mezők kitöltése kötelező.');
   by('diet').placeholder=t('Optional','Nem kötelező');
   setText('#submit','Submit my RSVP','Visszajelzés elküldése');
   setText('#back','Return to welcome','Vissza a kezdőlapra');
@@ -106,6 +113,7 @@ function update(){
   const pending=Boolean(yes&&member?.is_child&&!household?.child_menu_ready);
   food.hidden=!yes||pending;food.disabled=!yes||pending;
   by('child-note').hidden=!pending;
+  if(!yes||pending)food.querySelectorAll('.incomplete').forEach(el=>el.classList.remove('incomplete'));
   submit.disabled=busy||pending||!household?.guests.some(g=>!g.completed);
 }
 function selectedMeal(id){
@@ -142,6 +150,7 @@ async function api(path,payload={}){
   return data;
 }
 function displayHousehold(){
+  form.querySelectorAll('.incomplete').forEach(el=>el.classList.remove('incomplete'));
   guest.replaceChildren(new Option(t('Please select','Kérjük, válassz'),''));
   household.guests.forEach(g=>{
     const o=new Option(g.full_name+(g.is_child?' ('+t('Child','Gyermek')+')':'')+(g.completed?' — '+t('already responded','már válaszolt'):''),String(g.id));
@@ -174,12 +183,27 @@ by('back').onclick=()=>show('welcome');
 by('finish').onclick=()=>show('welcome');
 by('again').onclick=openInvitation;
 attendance.addEventListener('change',update);guest.addEventListener('change',update);update();
+form.addEventListener('invalid',e=>{
+  const group=e.target.closest('.meal-group');
+  if(group)group.classList.add('incomplete');
+  by('status').textContent=t('Please complete every required field before submitting.','Kérjük, töltsd ki az összes kötelező mezőt a küldés előtt.');
+},true);
+form.addEventListener('change',e=>{
+  const group=e.target.closest('.meal-group');
+  if(group&&group.querySelector('input:checked'))group.classList.remove('incomplete');
+  if(form.querySelector('.incomplete')===null&&by('status').textContent===t('Please complete every required field before submitting.','Kérjük, töltsd ki az összes kötelező mezőt a küldés előtt.'))by('status').textContent='';
+});
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy||!household)return;
   const id=Number(guest.value);
   if(!household.guests.some(g=>g.id===id&&!g.completed))return;
   if(attendance.value==='yes'&&household.guests.find(g=>g.id===id)?.is_child&&!household.child_menu_ready)return;
   const yes=attendance.value==='yes';
+  if(!guest.value||!attendance.value||(yes&&['starter','course','dessert'].some(id=>!selectedMeal(id)))){
+    by('status').textContent=t('Please complete every required field before submitting.','Kérjük, töltsd ki az összes kötelező mezőt a küldés előtt.');
+    form.reportValidity();
+    return;
+  }
   const payload={guest_id:id,attending:yes,starter:yes?selectedMeal('starter'):null,main_course:yes?selectedMeal('course'):null,dessert:yes?selectedMeal('dessert'):null,dietary_requirements:yes?by('diet').value:''};
   busy=true;submit.disabled=true;by('back').disabled=true;
   by('status').textContent=t('Saving your RSVP…','Visszajelzés mentése…');
