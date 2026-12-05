@@ -7,6 +7,7 @@
 <title>RSVP | Bethany &amp; Ryan</title>
 <style>
 :root{--ink:#832B47;--paper:#fbf3ef;--pink:#E0AA9E;--green:#242820;--gold:#c1a477}*{box-sizing:border-box}body{margin:0;background:#E0AA9E url("assets/poster.jpg") center/cover fixed;color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,input,select,textarea{font:inherit}video,.veil{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none} .veil{z-index:1;background:linear-gradient(90deg,#17171088,#17171035,#17171088)}main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:50px 20px}.panel{width:min(100%,510px);background:var(--paper);padding:40px 46px 32px;text-align:center;position:relative;box-shadow:0 14px 50px #0004;outline:1px solid var(--gold);outline-offset:-10px}.mono{font-size:37px;font-style:italic;letter-spacing:-5px;margin:0 0 18px}.mono span{font-size:23px;color:#a98264;letter-spacing:-1px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;line-height:1.6}.ornament{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:20px auto;width:150px}.ornament:before,.ornament:after{content:'';height:1px;background:var(--gold);flex:1}h1{font-size:clamp(43px,7vw,66px);letter-spacing:-.065em;font-weight:400;line-height:.98;margin:18px 0}h1 em{display:block;font-weight:400}h2{font-size:30px;font-weight:400;margin-bottom:8px}p{line-height:1.6}button{cursor:pointer;border:0;background:var(--ink);color:white;padding:14px 20px;min-height:48px;width:100%;letter-spacing:.05em}button:disabled{opacity:.55;cursor:not-allowed}button:hover{background:#472332}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #947b45;outline-offset:3px}.start{margin:18px 0 5px}.foot{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 0}form{text-align:left}label{display:block;font-size:15px;margin:18px 0 6px}select,input,textarea{width:100%;padding:12px;background:white;color:#4b2939;border:1px solid #c9b6ac;border-radius:0;min-height:46px}textarea{resize:vertical}fieldset{border:0;margin:0;padding:0}.back{background:transparent;color:var(--ink);font-size:14px;text-decoration:underline;padding:5px;min-height:35px}.demo{font:11px Arial,sans-serif;letter-spacing:.06em;color:#6a605a;background:#eee0c8;padding:9px;margin:14px 0;line-height:1.5}.motion{position:fixed;bottom:12px;right:12px;width:auto;padding:8px 12px;min-height:35px;background:#191913cc;font:12px Arial,sans-serif;z-index:3}.status{font-size:14px}.hidden,[hidden]{display:none!important}@media(max-width:550px){main{padding:24px 14px 55px}.panel{padding:32px 25px 25px}.mono{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){video{display:none}}
+.meal-detail{font-size:14px;line-height:1.4;margin:4px 0 0;overflow-wrap:anywhere;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -15,33 +16,35 @@
 <main><article class="panel">
 <div class="mono" aria-label="Bethany and Ryan">B<span>&amp;</span>R</div>
 <section id="welcome">
-<div class="eyebrow">The wedding of Bethany &amp; Ryan</div>
+<div class="eyebrow" id="welcome-eyebrow">The wedding of Bethany &amp; Ryan</div>
 <h1>The Twelfth <em>of July</em></h1>
+<p id="heading-hu" hidden>Július tizenkettedike</p>
 <div class="ornament">◇</div>
 <div class="eyebrow">Kelmarsh Hall · Northamptonshire</div>
-<p>Monday, 12 July 2027<br>We look forward to celebrating with you.</p>
+<p id="welcome-date">Monday, 12 July 2027<br>We look forward to celebrating with you.</p>
 <button class="start" id="start">RSVP &amp; Menu Selection →</button>
 <p class="status" id="welcome-status" aria-live="polite"></p>
-<div class="foot">With love, Bethany &amp; Ryan</div>
+<div class="foot" id="with-love">With love, Bethany &amp; Ryan</div>
 </section>
 <section id="rsvp" hidden>
 <div class="eyebrow">The Twelfth of July</div><h2>Kindly reply</h2>
-<p>Confirm your attendance and choose your wedding breakfast.</p>
-<div class="demo">Only guests listed on your private invitation can reply here.</div>
+<p id="rsvp-desc">Confirm your attendance and choose your wedding breakfast.</p>
+<div class="demo" id="private-note">Only guests listed on your private invitation can reply here.</div>
 <form id="form">
 <label for="guest">Your name</label><select id="guest" required><option value="">Please select</option></select>
 <label for="attendance">Will you be joining us?</label><select id="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select>
+<p id="child-note" class="demo" hidden>The children’s menu is still being finalised. Please check back before accepting for a child.</p>
 <fieldset id="food" hidden>
-<label for="starter">Starter</label><select id="starter"><option value="">Please select</option></select>
-<label for="course">Main course</label><select id="course"><option value="">Please select</option></select>
-<label for="dessert">Dessert</label><select id="dessert"><option value="">Please select</option></select>
+<label for="starter">Starter</label><select id="starter"><option value="">Please select</option></select><p class="meal-detail" id="starter-detail" hidden></p>
+<label for="course">Main course</label><select id="course"><option value="">Please select</option></select><p class="meal-detail" id="course-detail" hidden></p>
+<label for="dessert">Dessert</label><select id="dessert"><option value="">Please select</option></select><p class="meal-detail" id="dessert-detail" hidden></p>
 <label for="diet">Dietary requirements or allergies</label><textarea id="diet" maxlength="1000" rows="2" placeholder="Optional"></textarea>
 </fieldset>
 <p class="status" id="status" aria-live="polite"></p>
 <button type="submit" id="submit">Submit my RSVP</button>
 <button class="back" type="button" id="back">Return to welcome</button></form>
 </section>
-<section id="thanks" hidden><div class="eyebrow">The Twelfth of July</div><h2>Thank you</h2><p>Your RSVP has been received. Thank you for letting us know.</p><button id="again">Reply for another guest</button><button class="back" id="finish" type="button">Return to welcome</button></section>
+<section id="thanks" hidden><div class="eyebrow">The Twelfth of July</div><h2>Thank you</h2><p id="thanks-desc">Your RSVP has been received. Thank you for letting us know.</p><button id="again">Reply for another guest</button><button class="back" id="finish" type="button">Return to welcome</button></section>
 </article></main>
 <script>
 const by=id=>document.getElementById(id);
@@ -49,7 +52,37 @@ const video=by('reel'),motion=by('motion'),form=by('form'),food=by('food'),atten
 const API='https://wedding-rsvp-api.ryanhorsley6.workers.dev';
 const token=new URLSearchParams(location.hash.slice(1)).get('invite') || '';
 const tokenValid=/^[A-Za-z0-9_-]{43}$/.test(token);
-let household=null, busy=false;
+let household=null, busy=false, bilingual=false;
+const t=(english,hungarian)=>bilingual?english+' / '+hungarian:english;
+const setText=(selector,english,hungarian)=>document.querySelector(selector).textContent=t(english,hungarian);
+function applyLanguage(){
+  bilingual=household?.language==='en-hu';
+  if(!bilingual)return;
+  by('heading-hu').hidden=false;
+  setText('#welcome-eyebrow','The wedding of Bethany & Ryan','Bethany és Ryan esküvője');
+  setText('#welcome-date','Monday, 12 July 2027 · We look forward to celebrating with you.','2027. július 12., hétfő · Örömmel várunk az ünneplésre!');
+  setText('#start','RSVP & Menu Selection →','Visszajelzés és menüválasztás →');
+  setText('#with-love','With love, Bethany & Ryan','Szeretettel, Bethany és Ryan');
+  setText('#rsvp h2','Kindly reply','Kérjük, jelezd vissza');
+  setText('#rsvp-desc','Confirm your attendance and choose your wedding breakfast.','Jelezd, hogy részt veszel-e, és válaszd ki az esküvői menüdet.');
+  setText('#private-note','Only guests listed on your private invitation can reply here.','Csak a meghívódon szereplő vendégek adhatnak visszajelzést.');
+  setText('label[for="guest"]','Your name','Neved');
+  setText('label[for="attendance"]','Will you be joining us?','Velünk ünnepelsz?');
+  attendance.options[0].textContent=t('Please select','Kérjük, válassz');
+  attendance.options[1].textContent=t('Joyfully accepts','Örömmel elfogadom');
+  attendance.options[2].textContent=t('Regretfully declines','Sajnálattal nem tudok részt venni');
+  setText('label[for="starter"]','Starter','Előétel');
+  setText('label[for="course"]','Main course','Főétel');
+  setText('label[for="dessert"]','Dessert','Desszert');
+  setText('label[for="diet"]','Dietary requirements or allergies','Étrendi igények vagy allergiák');
+  by('diet').placeholder=t('Optional','Nem kötelező');
+  setText('#submit','Submit my RSVP','Visszajelzés elküldése');
+  setText('#back','Return to welcome','Vissza a kezdőlapra');
+  setText('#thanks h2','Thank you','Köszönjük');
+  setText('#thanks-desc','Your RSVP has been received. Thank you for letting us know.','Megkaptuk a visszajelzésed. Köszönjük, hogy jelezted!');
+  setText('#again','Reply for another guest','Másik vendég visszajelzése');
+  setText('#finish','Return to welcome','Vissza a kezdőlapra');
+}
 function show(id){
   ['welcome','rsvp','thanks'].forEach(x=>by(x).hidden=x!==id);
   const focus=by(id).querySelector('h1,h2');
@@ -57,12 +90,20 @@ function show(id){
 }
 function update(){
   const yes=attendance.value==='yes';
-  food.hidden=!yes;food.disabled=!yes;
-  ['starter','course','dessert'].forEach(id=>by(id).required=yes);
+  const member=household?.guests.find(g=>String(g.id)===guest.value);
+  const pending=Boolean(yes&&member?.is_child&&!household?.child_menu_ready);
+  food.hidden=!yes||pending;food.disabled=!yes||pending;
+  ['starter','course','dessert'].forEach(id=>by(id).required=yes&&!pending);
+  by('child-note').hidden=!pending;syncDetails();
+  submit.disabled=busy||pending||!household?.guests.some(g=>!g.completed);
 }
-function options(el,items){
-  el.replaceChildren(new Option('Please select',''));
-  items.forEach(item=>el.add(new Option(item,item)));
+function syncDetails(){
+  ['starter','course','dessert'].forEach(id=>{const el=by(id),detail=by(id+'-detail');detail.hidden=!el.value;detail.textContent=el.value?el.options[el.selectedIndex].textContent:'';});
+}
+['starter','course','dessert'].forEach(id=>by(id).addEventListener('change',syncDetails));
+function options(el,items,translations){
+  el.replaceChildren(new Option(t('Please select','Kérjük, válassz'),''));
+  items.forEach((item,i)=>el.add(new Option(translations?t(item,translations[i]):item,item)));
 }
 async function api(path,payload={}){
   const res=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,...payload}),cache:'no-store',referrerPolicy:'no-referrer'});
@@ -71,46 +112,47 @@ async function api(path,payload={}){
   return data;
 }
 function displayHousehold(){
-  guest.replaceChildren(new Option('Please select',''));
+  guest.replaceChildren(new Option(t('Please select','Kérjük, válassz'),''));
   household.guests.forEach(g=>{
-    const o=new Option(g.full_name+(g.completed?' — already responded':''),String(g.id));
+    const o=new Option(g.full_name+(g.is_child?' ('+t('Child','Gyermek')+')':'')+(g.completed?' — '+t('already responded','már válaszolt'):''),String(g.id));
     o.disabled=Boolean(g.completed);guest.add(o);
   });
-  options(by('starter'),household.menu.starter);
-  options(by('course'),household.menu.main_course);
-  options(by('dessert'),household.menu.dessert);
+  options(by('starter'),household.menu.starter,household.menu_hu?.starter);
+  options(by('course'),household.menu.main_course,household.menu_hu?.main_course);
+  options(by('dessert'),household.menu.dessert,household.menu_hu?.dessert);
   const remaining=household.guests.some(g=>!g.completed);
   submit.disabled=!remaining;
-  by('status').textContent=remaining?'':'Everyone on this invitation has already responded. Thank you!';
+  by('status').textContent=remaining?'':t('Everyone on this invitation has already responded. Thank you!','A meghívó minden vendége válaszolt. Köszönjük!');
   return remaining;
 }
 async function openInvitation(){
   if(busy)return;
   if(!tokenValid){by('welcome-status').textContent='Please scan the private QR code printed on your invitation to RSVP.';return;}
   busy=true;start.disabled=true;by('again').disabled=true;
-  by('welcome-status').textContent='Loading your invitation…';
+  by('welcome-status').textContent=t('Loading your invitation…','Meghívód betöltése…');
   try{
-    household=await api('/api/household');
-    form.reset();update();displayHousehold();show('rsvp');
+    household=await api('/api/household');applyLanguage();
+    form.reset();displayHousehold();show('rsvp');
     by('welcome-status').textContent='';
   }catch(e){
     show('welcome');
-    by('welcome-status').textContent=e.status===404?'This invitation is invalid. Please ask Bethany or Ryan for your link.':'We could not load your invitation. Please try again.';
-  }finally{busy=false;start.disabled=false;by('again').disabled=false;}
+    by('welcome-status').textContent=e.status===404?t('This invitation is invalid. Please ask Bethany or Ryan for your link.','A meghívó érvénytelen. Kérj új linket Bethanytól vagy Ryantől.'):t('We could not load your invitation. Please try again.','Nem sikerült betölteni a meghívót. Próbáld újra.');
+  }finally{busy=false;start.disabled=false;by('again').disabled=false;update();}
 }
 start.onclick=openInvitation;
 by('back').onclick=()=>show('welcome');
 by('finish').onclick=()=>show('welcome');
 by('again').onclick=openInvitation;
-attendance.addEventListener('change',update);update();
+attendance.addEventListener('change',update);guest.addEventListener('change',update);update();
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy||!household)return;
   const id=Number(guest.value);
   if(!household.guests.some(g=>g.id===id&&!g.completed))return;
+  if(attendance.value==='yes'&&household.guests.find(g=>g.id===id)?.is_child&&!household.child_menu_ready)return;
   const yes=attendance.value==='yes';
   const payload={guest_id:id,attending:yes,starter:yes?by('starter').value:null,main_course:yes?by('course').value:null,dessert:yes?by('dessert').value:null,dietary_requirements:yes?by('diet').value:''};
   busy=true;submit.disabled=true;by('back').disabled=true;
-  by('status').textContent='Saving your RSVP…';
+  by('status').textContent=t('Saving your RSVP…','Visszajelzés mentése…');
   try{
     const result=await api('/api/rsvp',payload);
     if(result.saved!==true)throw new Error('Save not confirmed');
@@ -122,13 +164,19 @@ form.addEventListener('submit',async e=>{
     if(e.status===409){
       try{household=await api('/api/household');displayHousehold();}
       catch{}
-      by('status').textContent='This guest is unavailable or has already responded. Please select another guest if available.';
+      by('status').textContent=t('This guest is unavailable or has already responded. Please select another guest if available.','Ez a vendég már válaszolt vagy nem elérhető. Ha lehetséges, válassz másik vendéget.');
     }else{
-      by('status').textContent='We could not confirm your RSVP. Please try again or contact Bethany and Ryan.';
+      by('status').textContent=t('We could not confirm your RSVP. Please try again or contact Bethany and Ryan.','Nem sikerült megerősíteni a visszajelzést. Próbáld újra, vagy keresd Bethanyt és Ryant.');
     }
-  }finally{busy=false;submit.disabled=!household.guests.some(g=>!g.completed);by('back').disabled=false;}
+  }finally{busy=false;by('back').disabled=false;update();}
 });
 if(!tokenValid)by('welcome-status').textContent='Please use the QR code on your invitation to RSVP.';
+else {
+  busy=true;start.disabled=true;
+  api('/api/household').then(data=>{household=data;applyLanguage();})
+  .catch(()=>{})
+  .finally(()=>{busy=false;start.disabled=false;update();});
+}
 // If the poster has been placed at the repository root, use it there.
 const posterProbe=new Image();
 posterProbe.onerror=()=>{video.poster='poster.jpg';document.body.style.backgroundImage='url("poster.jpg")';};
