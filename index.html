@@ -68,8 +68,13 @@
 const by=id=>document.getElementById(id);
 const video=by('reel'),motion=by('motion'),form=by('form'),food=by('food'),attendance=by('attendance'),guest=by('guest'),start=by('start'),submit=by('submit');
 const API='https://wedding-rsvp-api.ryanhorsley6.workers.dev';
-const token=new URLSearchParams(location.hash.slice(1)).get('invite') || '';
+const fragment=location.hash.slice(1);
+const token=/^[A-Za-z0-9_-]{43}$/.test(fragment)?fragment:(new URLSearchParams(fragment).get('invite')||'');
 const tokenValid=/^[A-Za-z0-9_-]{43}$/.test(token);
+if(/^https?:$/.test(location.protocol)){
+  const clean=location.pathname+(tokenValid?'#'+token:'');
+  if(location.search||location.hash!==(tokenValid?'#'+token:''))history.replaceState(null,'',clean);
+}
 let household=null, busy=false, bilingual=false;
 const t=(english,hungarian)=>bilingual?english+' / '+hungarian:english;
 const setText=(selector,english,hungarian)=>document.querySelector(selector).textContent=t(english,hungarian);
