@@ -39,13 +39,60 @@ body[data-scene="food"] .demo{background:#E8E8D3;color:var(--ink)}
 body[data-scene="food"] .mono span{color:var(--ink)}
 .dashboard-link{display:inline-block;color:var(--ink);font:11px Arial,sans-serif;margin-top:16px;text-decoration:underline;text-underline-offset:3px;opacity:.8}
 .dashboard-link:hover,.dashboard-link:focus-visible{opacity:1}
+
+/* Preserve the original full-screen desktop treatment. On phones, place the
+   widescreen video above the form instead of hiding it behind the form. */
+#background-stage{display:contents}
+@media(max-width:650px){
+  html{scroll-padding-top:calc(min(56.25vw,240px) + 14px)}
+  body{background:#E0AA9E!important}
+  body[data-scene="food"]{background:#C3C495!important}
+  #background-stage{
+    display:block;position:sticky;top:0;z-index:4;width:100%;
+    height:min(56.25vw,240px);overflow:hidden;
+    background:#242820 url("assets/kelmarsh-poster.jpg") center/cover no-repeat;
+    box-shadow:0 3px 12px #0002;
+  }
+  body[data-scene="food"] #background-stage{background-image:url("assets/poster.jpg")}
+  #background-stage video,#background-stage .veil{position:absolute;inset:0;width:100%;height:100%}
+  #background-stage video{object-fit:contain;background:#242820}
+  body[data-scene="food"] #background-stage .veil{background:rgba(23,23,16,.10)}
+  #background-stage .motion{position:absolute;bottom:8px;right:8px;font-size:11px;padding:6px 9px;min-height:32px}
+  main{min-height:0;display:block;padding:12px 12px 32px}
+  .panel{width:min(100%,510px);margin:0 auto;padding:27px 24px 25px;box-shadow:0 4px 20px #0002}
+  .meal-option,.meal-group,select,textarea,button{scroll-margin-top:12px}
+}
+@media(max-width:650px) and (max-height:450px){
+  html{scroll-padding-top:12px}
+  #background-stage{position:relative}
+}
+
+/* On phones use the active header video's decoded frames as a second, ambient
+   background. The original HD video is still downloaded/decoded only once. */
+#mobile-wallpaper{display:none}
+@media(max-width:650px){
+  #mobile-wallpaper{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:#242820 url("assets/kelmarsh-poster.jpg") center/cover no-repeat}
+  body[data-scene="food"] #mobile-wallpaper{background-image:url("assets/poster.jpg")}
+  #mobile-wallpaper-canvas,#mobile-wallpaper .wallpaper-tint{position:absolute;inset:0;width:100%;height:100%}
+  #mobile-wallpaper-canvas{visibility:hidden}
+  #mobile-wallpaper-canvas.has-frame{visibility:visible}
+  #mobile-wallpaper .wallpaper-tint{background:linear-gradient(90deg,rgba(18,24,15,.18),rgba(18,24,15,.04),rgba(18,24,15,.18)),rgba(224,170,158,.40)}
+  body[data-scene="food"] #mobile-wallpaper .wallpaper-tint{background:rgba(23,23,16,.30)}
+  @media(prefers-reduced-motion:reduce){#mobile-wallpaper-canvas{display:none}}
+}
 </style>
 </head>
 <body data-scene="venue">
+<div id="mobile-wallpaper" aria-hidden="true">
+  <canvas id="mobile-wallpaper-canvas"></canvas><div class="wallpaper-tint"></div>
+</div>
+<div id="background-stage">
 <video id="reel" autoplay muted loop playsinline preload="metadata" poster="assets/kelmarsh-poster.jpg" aria-hidden="true"><source src="assets/kelmarsh.mp4" type="video/mp4"><source src="kelmarsh.mp4" type="video/mp4"></video>
 <video id="food-reel" muted loop playsinline preload="none" poster="assets/poster.jpg" aria-hidden="true" hidden><source src="assets/catering.mp4" type="video/mp4"><source src="catering.mp4" type="video/mp4"></video>
 <div class="veil"></div>
 <button id="motion" class="motion" type="button">Pause background</button>
+</div>
 <main><article class="panel">
 <div class="mono" aria-label="Bethany and Ryan">B<span>&amp;</span>R</div>
 <section id="welcome">
@@ -87,6 +134,44 @@ const video=by('reel'),motion=by('motion'),form=by('form'),food=by('food'),atten
 const foodVideo=by('food-reel');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let scene=null,manualPaused=false;
+const mobileLayout=matchMedia('(max-width: 650px)');
+const wallpaper=by('mobile-wallpaper'),mirrorCanvas=by('mobile-wallpaper-canvas');
+let mirrorContext=null;
+try{mirrorContext=mirrorCanvas.getContext('2d',{alpha:false});}catch{}
+let mirrorRAF=0,lastMirrorDraw=0;
+function stopMirror(){
+  if(mirrorRAF)cancelAnimationFrame(mirrorRAF);
+  mirrorRAF=0;
+}
+function mirrorAllowed(){return mobileLayout.matches&&!reducedMotion.matches&&!document.hidden&&!!mirrorContext;}
+function drawMirror(){
+  if(!mirrorAllowed())return false;
+  const active=currentVideo();
+  if(active.readyState<2||!active.videoWidth||!active.videoHeight)return false;
+  const w=wallpaper.clientWidth,h=wallpaper.clientHeight;
+  if(!w||!h)return false;
+  const factor=Math.min(1,540/w,960/h),cw=Math.max(1,Math.round(w*factor)),ch=Math.max(1,Math.round(h*factor));
+  if(mirrorCanvas.width!==cw||mirrorCanvas.height!==ch){mirrorCanvas.width=cw;mirrorCanvas.height=ch;}
+  const ratio=Math.max(cw/active.videoWidth,ch/active.videoHeight);
+  const dw=active.videoWidth*ratio,dh=active.videoHeight*ratio;
+  try{
+    mirrorContext.drawImage(active,(cw-dw)/2,(ch-dh)/2,dw,dh);
+    mirrorCanvas.classList.add('has-frame');return true;
+  }catch{return false;}
+}
+function mirrorTick(now){
+  mirrorRAF=0;
+  if(!mirrorAllowed()||currentVideo().paused)return;
+  if(now-lastMirrorDraw>=80){drawMirror();lastMirrorDraw=now;}
+  mirrorRAF=requestAnimationFrame(mirrorTick);
+}
+function refreshMirror(reset=false){
+  stopMirror();
+  if(reset)mirrorCanvas.classList.remove('has-frame');
+  if(!mirrorAllowed()){if(reducedMotion.matches)mirrorCanvas.classList.remove('has-frame');return;}
+  drawMirror();
+  if(!currentVideo().paused)mirrorRAF=requestAnimationFrame(mirrorTick);
+}
 function currentVideo(){return scene==='food'?foodVideo:video;}
 function updateMotionButton(){motion.textContent=currentVideo().paused?'Play background':'Pause background';}
 function playCurrent(){
@@ -100,16 +185,19 @@ function syncBackground(){
   scene=target;
   document.body.dataset.scene=target;
   document.body.style.backgroundImage='';
+  by('background-stage').style.backgroundImage='';
+  wallpaper.style.backgroundImage='';
+  mirrorCanvas.classList.remove('has-frame');
   const active=currentVideo(),inactive=target==='food'?video:foodVideo;
   inactive.pause();inactive.hidden=true;
   active.hidden=false;
   const expected=target==='food'?'assets/poster.jpg':'assets/kelmarsh-poster.jpg';
   const fallback=target==='food'?'poster.jpg':'kelmarsh-poster.jpg';
   const probe=new Image();
-  probe.onerror=()=>{if(scene===target){active.poster=fallback;document.body.style.backgroundImage='url("'+fallback+'")';}};
+  probe.onerror=()=>{if(scene===target){active.poster=fallback;document.body.style.backgroundImage='url("'+fallback+'")';by('background-stage').style.backgroundImage='url("'+fallback+'")';wallpaper.style.backgroundImage='url("'+fallback+'")';}};
   probe.src=expected;
   if(reducedMotion.matches||manualPaused)active.pause();else playCurrent();
-  updateMotionButton();
+  updateMotionButton();refreshMirror(true);
 }
 const API='https://wedding-rsvp-api.ryanhorsley6.workers.dev';
 const fragment=location.hash.slice(1);
@@ -284,8 +372,9 @@ else {
   .finally(()=>{busy=false;start.disabled=false;update();});
 }
 [video,foodVideo].forEach(v=>{
-  v.addEventListener('play',()=>{if(v===currentVideo())updateMotionButton();});
-  v.addEventListener('pause',()=>{if(v===currentVideo())updateMotionButton();});
+  v.addEventListener('play',()=>{if(v===currentVideo()){updateMotionButton();refreshMirror();}});
+  v.addEventListener('pause',()=>{if(v===currentVideo()){updateMotionButton();refreshMirror();}});
+  v.addEventListener('loadeddata',()=>{if(v===currentVideo())refreshMirror();});
 });
 motion.onclick=()=>{
   const active=currentVideo();
@@ -297,7 +386,11 @@ function motionPreference(){
   motion.hidden=reducedMotion.matches;
   if(reducedMotion.matches){video.pause();foodVideo.pause();}
   else playCurrent();
+  refreshMirror(true);
 }
+mobileLayout.addEventListener?.('change',()=>refreshMirror(true));
+window.addEventListener('resize',()=>refreshMirror());
+document.addEventListener('visibilitychange',()=>refreshMirror());
 reducedMotion.addEventListener?.('change',motionPreference);
 syncBackground();motionPreference();
 </script>
