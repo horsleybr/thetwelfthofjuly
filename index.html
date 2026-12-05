@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="preload" as="image" href="assets/kelmarsh-poster.jpg" fetchpriority="high">
 <title>RSVP | Bethany &amp; Ryan</title>
 <style>
 :root{--ink:#832B47;--paper:#fbf3ef;--pink:#E0AA9E;--green:#242820;--gold:#c1a477}*{box-sizing:border-box}body{margin:0;background:#E0AA9E url("assets/kelmarsh-poster.jpg") center/cover fixed;color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,input,select,textarea{font:inherit}video,.veil{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none} .veil{z-index:1;background:linear-gradient(90deg,#17171088,#17171035,#17171088)}main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:50px 20px}.panel{width:min(100%,510px);background:var(--paper);padding:40px 46px 32px;text-align:center;position:relative;box-shadow:0 14px 50px #0004;outline:1px solid var(--gold);outline-offset:-10px}.mono{font-size:37px;font-style:italic;letter-spacing:-5px;margin:0 0 18px}.mono span{font-size:23px;color:#a98264;letter-spacing:-1px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;line-height:1.6}.ornament{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:20px auto;width:150px}.ornament:before,.ornament:after{content:'';height:1px;background:var(--gold);flex:1}h1{color:var(--ink);font-size:clamp(43px,7vw,66px);letter-spacing:-.065em;font-weight:400;line-height:.98;margin:18px 0}h1 em{display:block;font-weight:400}h2{font-size:30px;font-weight:400;margin-bottom:8px}p{line-height:1.6}button{cursor:pointer;border:0;background:var(--ink);color:white;padding:14px 20px;min-height:48px;width:100%;letter-spacing:.05em}button:disabled{opacity:.55;cursor:not-allowed}button:hover{background:#472332}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #947b45;outline-offset:3px}.start{margin:18px 0 5px}.foot{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 0}form{text-align:left}label{display:block;font-size:15px;margin:18px 0 6px}select,input,textarea{width:100%;padding:12px;background:white;color:#4b2939;border:1px solid #c9b6ac;border-radius:0;min-height:46px}textarea{resize:vertical}fieldset{border:0;margin:0;padding:0}.back{background:transparent;color:var(--ink);font-size:14px;text-decoration:underline;padding:5px;min-height:35px}.demo{font:11px Arial,sans-serif;letter-spacing:.06em;color:#6a605a;background:#eee0c8;padding:9px;margin:14px 0;line-height:1.5}.motion{position:fixed;bottom:12px;right:12px;width:auto;padding:8px 12px;min-height:35px;background:#191913cc;font:12px Arial,sans-serif;z-index:3}.status{font-size:14px}.hidden,[hidden]{display:none!important}@media(max-width:550px){main{padding:24px 14px 55px}.panel{padding:32px 25px 25px}.mono{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){video{display:none}}
@@ -88,8 +89,23 @@ body[data-scene="food"] .mono span{color:var(--ink)}
   <canvas id="mobile-wallpaper-canvas"></canvas><div class="wallpaper-tint"></div>
 </div>
 <div id="background-stage">
-<video id="reel" autoplay muted loop playsinline preload="metadata" poster="assets/kelmarsh-poster.jpg" aria-hidden="true"><source src="assets/kelmarsh.mp4" type="video/mp4"><source src="kelmarsh.mp4" type="video/mp4"></video>
-<video id="food-reel" muted loop playsinline preload="none" poster="assets/poster.jpg" aria-hidden="true" hidden><source src="assets/catering.mp4" type="video/mp4"><source src="catering.mp4" type="video/mp4"></video>
+<video id="reel" autoplay muted loop playsinline preload="auto" poster="assets/kelmarsh-poster.jpg" aria-hidden="true"></video>
+<script>
+/* Start the visible venue film as soon as its element is parsed, before RSVP setup. */
+(()=>{
+  const v=document.getElementById('reel');
+  const phone=matchMedia('(max-width:650px)').matches;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sources=phone?['assets/kelmarsh-mobile.mp4','kelmarsh-mobile.mp4','assets/kelmarsh.mp4','kelmarsh.mp4']:['assets/kelmarsh.mp4','kelmarsh.mp4'];
+  let i=0;
+  v.defaultMuted=true;v.muted=true;v.playsInline=true;v.autoplay=!reduced;
+  v.preload=reduced?'none':'auto';
+  const start=()=>{v.src=sources[i];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!v.hidden)v.play().catch(()=>{});};
+  v.addEventListener('error',()=>{if(i+1<sources.length){i++;start();}});
+  start();
+})();
+</script>
+<video id="food-reel" muted loop playsinline preload="none" poster="assets/poster.jpg" aria-hidden="true" hidden></video>
 <div class="veil"></div>
 <button id="motion" class="motion" type="button">Pause background</button>
 </div>
@@ -132,13 +148,24 @@ body[data-scene="food"] .mono span{color:var(--ink)}
 const by=id=>document.getElementById(id);
 const video=by('reel'),motion=by('motion'),form=by('form'),food=by('food'),attendance=by('attendance'),guest=by('guest'),start=by('start'),submit=by('submit');
 const foodVideo=by('food-reel');
+function initialiseFoodVideo(){
+  if(foodVideo.hasAttribute('src'))return;
+  foodVideo.defaultMuted=true;foodVideo.muted=true;foodVideo.playsInline=true;
+  foodVideo.addEventListener('error',()=>{
+    if(foodVideo.getAttribute('src')==='assets/catering.mp4'){
+      foodVideo.src='catering.mp4';
+      if(!foodVideo.hidden&&!manualPaused&&!reducedMotion.matches)foodVideo.play().catch(()=>{});
+    }
+  });
+  foodVideo.src='assets/catering.mp4';
+}
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let scene=null,manualPaused=false;
 const mobileLayout=matchMedia('(max-width: 650px)');
 const wallpaper=by('mobile-wallpaper'),mirrorCanvas=by('mobile-wallpaper-canvas');
 let mirrorContext=null;
 try{mirrorContext=mirrorCanvas.getContext('2d',{alpha:false});}catch{}
-let mirrorRAF=0,lastMirrorDraw=0;
+let mirrorRAF=0,lastMirrorDraw=0,mirrorEnabled=false;
 function stopMirror(){
   if(mirrorRAF)cancelAnimationFrame(mirrorRAF);
   mirrorRAF=0;
@@ -148,9 +175,10 @@ function drawMirror(){
   if(!mirrorAllowed())return false;
   const active=currentVideo();
   if(active.readyState<2||!active.videoWidth||!active.videoHeight)return false;
+  if(!mirrorEnabled){if(active.paused||active.currentTime<.6)return false;mirrorEnabled=true;}
   const w=wallpaper.clientWidth,h=wallpaper.clientHeight;
   if(!w||!h)return false;
-  const factor=Math.min(1,540/w,960/h),cw=Math.max(1,Math.round(w*factor)),ch=Math.max(1,Math.round(h*factor));
+  const factor=Math.min(1,400/w,720/h),cw=Math.max(1,Math.round(w*factor)),ch=Math.max(1,Math.round(h*factor));
   if(mirrorCanvas.width!==cw||mirrorCanvas.height!==ch){mirrorCanvas.width=cw;mirrorCanvas.height=ch;}
   const ratio=Math.max(cw/active.videoWidth,ch/active.videoHeight);
   const dw=active.videoWidth*ratio,dh=active.videoHeight*ratio;
@@ -162,12 +190,12 @@ function drawMirror(){
 function mirrorTick(now){
   mirrorRAF=0;
   if(!mirrorAllowed()||currentVideo().paused)return;
-  if(now-lastMirrorDraw>=80){drawMirror();lastMirrorDraw=now;}
+  if(now-lastMirrorDraw>=125){drawMirror();lastMirrorDraw=now;}
   mirrorRAF=requestAnimationFrame(mirrorTick);
 }
 function refreshMirror(reset=false){
   stopMirror();
-  if(reset)mirrorCanvas.classList.remove('has-frame');
+  if(reset){mirrorCanvas.classList.remove('has-frame');mirrorEnabled=false;}
   if(!mirrorAllowed()){if(reducedMotion.matches)mirrorCanvas.classList.remove('has-frame');return;}
   drawMirror();
   if(!currentVideo().paused)mirrorRAF=requestAnimationFrame(mirrorTick);
@@ -187,8 +215,9 @@ function syncBackground(){
   document.body.style.backgroundImage='';
   by('background-stage').style.backgroundImage='';
   wallpaper.style.backgroundImage='';
-  mirrorCanvas.classList.remove('has-frame');
+  mirrorCanvas.classList.remove('has-frame');mirrorEnabled=false;
   const active=currentVideo(),inactive=target==='food'?video:foodVideo;
+  if(target==='food')initialiseFoodVideo();
   inactive.pause();inactive.hidden=true;
   active.hidden=false;
   const expected=target==='food'?'assets/poster.jpg':'assets/kelmarsh-poster.jpg';
