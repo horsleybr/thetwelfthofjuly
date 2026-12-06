@@ -6,22 +6,30 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preload" as="image" href="assets/landing-venue-mobile.jpg" media="(max-width:650px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/landing-venue.jpg" media="(min-width:651px)" fetchpriority="high">
-<link rel="preload" as="font" type="font/ttf" href="assets/instrument-serif-normal.ttf" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="assets/brygada-1918-regular.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="assets/luxurious-script.woff" crossorigin>
 <title>Bethany &amp; Ryan’s wedding · Preview</title>
 <style>
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Brygada 1918';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/brygada-1918-regular.woff') format('woff');
+}
+@font-face {
+  font-family: 'Brygada 1918';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/brygada-1918-italic.woff') format('woff');
+}
+@font-face {
+  font-family: 'Luxurious Script';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('assets/instrument-serif-normal.ttf') format('truetype');
-}
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('assets/instrument-serif-italic.ttf') format('truetype');
+  src: url('assets/luxurious-script.woff') format('woff');
 }
 :root {
   --ink: #832B47;
@@ -29,14 +37,16 @@
   --paper: #FBF3EF;
   --pink: #E0AA9E;
   --pistachio: #C3C495;
-  --heading: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --body: 'Brygada 1918', Georgia, 'Times New Roman', serif;
+  --heading: var(--body);
+  --headline: 'Luxurious Script', cursive;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: #353326;
   color: var(--ink);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--body);
 }
 button, input, select, textarea { font: inherit; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
@@ -50,7 +60,7 @@ button {
   border-radius: 0;
   background: var(--ink);
   color: white;
-  font: 14px/1.4 Arial, sans-serif;
+  font: 15px/1.4 var(--body);
 }
 button:focus-visible, a:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
@@ -107,7 +117,7 @@ body[data-scene='food'] .veil { background: #2424164d; }
   border: 1px solid #ffffff59;
   border-radius: 24px;
   color: #fff;
-  font: 11px/1.4 Arial, sans-serif;
+  font: 12px/1.4 var(--body);
 }
 #mobile-wallpaper { display: none; }
 main { position: relative; z-index: 2; min-height: 100svh; padding: 100px 24px 40px; }
@@ -119,8 +129,8 @@ main { position: relative; z-index: 2; min-height: 100svh; padding: 100px 24px 4
   border-top: 4px solid var(--pink);
   box-shadow: 0 12px 40px #15180f26;
 }
-.eyebrow { font: 10px/1.6 Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
-h2 { margin: 12px 0; font: 400 clamp(44px, 8vw, 66px)/1 var(--heading); letter-spacing: -.025em; }
+.eyebrow { font: 500 11px/1.6 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+h2 { margin: 12px 0; font: 400 clamp(36px, 7vw, 52px)/1.15 var(--heading); letter-spacing: -.025em; }
 
 /* The invitation opens directly over the film, with room left above the names. */
 body[data-view='welcome'] main, body[data-view='thanks'] main { padding: 0; }
@@ -145,15 +155,15 @@ body[data-view='welcome'] .panel, body[data-view='thanks'] .panel {
 #welcome h1 {
   width: 100%;
   margin: 0 0 26px;
-  font: 400 clamp(76px, 10vw, 150px)/.88 var(--heading);
-  letter-spacing: -.035em;
+  font: 400 clamp(112px, 14vw, 190px)/1.02 var(--headline);
+  letter-spacing: 0;
   text-shadow: 0 2px 24px #11150d26;
 }
 .name-line { display: inline; }
 .name-line + .name-line::before { content: ' '; }
-h1 em { display: block; font-weight: 400; }
-#welcome-date { margin: 0; font: 12px/1.6 Arial, sans-serif; letter-spacing: .1em; }
-.venue-name { display: block; margin-top: 4px; font: 10px/1.6 Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+h1 em { display: block; font-weight: 400; font-style: normal; }
+#welcome-date { margin: 0; font: 14px/1.6 var(--body); letter-spacing: .04em; }
+.venue-name { display: block; margin-top: 4px; font: 11px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; }
 #heading-hu { max-width: 28em; margin: -10px 0 19px; font: italic 23px/1.2 var(--heading); }
 #start {
   width: min(100%, 380px);
@@ -162,14 +172,14 @@ h1 em { display: block; font-weight: 400; }
   border-radius: 32px;
   background: var(--paper);
   color: #413b25;
-  font: 400 22px/1.15 var(--heading);
-  letter-spacing: -.01em;
+  font: 500 18px/1.35 var(--body);
+  letter-spacing: 0;
 }
 #start:hover { background: #fff; }
 #welcome-status {
   width: min(100%, 440px);
   margin: 13px 0 0;
-  font: 12px/1.5 Arial, sans-serif;
+  font: 12px/1.5 var(--body);
 }
 #welcome-status:empty, #status:empty { display: none; }
 .dashboard-link {
@@ -178,14 +188,14 @@ h1 em { display: block; font-weight: 400; }
   min-height: 44px;
   margin: 8px 0 -16px;
   color: #fff;
-  font: 11px/1.4 Arial, sans-serif;
+  font: 12px/1.4 var(--body);
   text-underline-offset: 4px;
 }
 
 /* Keep complete dish descriptions visible and the entire row selectable. */
 #rsvp-desc { margin-bottom: 17px; font-size: 16px; }
-.demo { margin: 16px 0; padding: 10px 13px; background: #efdfd7; font: 13px/1.5 Arial, sans-serif; }
-.required-note { font: 12px/1.5 Arial, sans-serif; margin: 20px 0 14px; }
+.demo { margin: 16px 0; padding: 10px 13px; background: #efdfd7; font: 13px/1.5 var(--body); }
+.required-note { font: 12px/1.5 var(--body); margin: 20px 0 14px; }
 .required-field::after { content: ' *'; }
 label[for] { display: block; margin: 19px 0 7px; line-height: 1.4; }
 select, textarea {
@@ -204,13 +214,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   margin: 0 0 25px;
   padding-top: 21px;
   border-top: 2px solid var(--ink);
-  font: italic 400 clamp(37px, 7vw, 49px)/1.02 var(--heading);
+  font: italic 400 clamp(29px, 6vw, 39px)/1.18 var(--heading);
   letter-spacing: -.02em;
 }
 .meal-group { margin: 0 0 28px; }
 .meal-group legend, .details-heading {
   padding: 0 0 9px;
-  font: 600 11px/1.5 Arial, sans-serif;
+  font: 600 12px/1.5 var(--body);
   letter-spacing: .15em;
   text-transform: uppercase;
 }
@@ -234,8 +244,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   accent-color: var(--ink);
 }
 .meal-content { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-.meal-content strong { display: block; font: 400 27px/1.08 var(--heading); }
-.meal-description, .meal-translation { display: block; margin-top: 6px; font: 14px/1.5 Georgia, serif; }
+.meal-content strong { display: block; font: 500 21px/1.25 var(--heading); }
+.meal-description, .meal-translation { display: block; margin-top: 6px; font: 14px/1.5 var(--body); }
 .meal-translation { font-style: italic; }
 .meal-option:has(input:checked) { background: #e8e8d3; box-shadow: inset 3px 0 var(--ink); padding-left: 12px; }
 .meal-option:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -246,17 +256,17 @@ body[data-scene='food'] .panel { border-top-color: var(--pistachio); }
 body[data-scene='food'] .demo { background: #e8e8d3; }
 #submit, #again { margin-top: 18px; }
 .back { min-height: 44px; margin-top: 7px; padding: 10px; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.status { font: 14px/1.5 Arial, sans-serif; }
+.status { font: 14px/1.5 var(--body); }
 #status { margin: 19px 0 0; }
 #thanks { justify-content: center; }
-#thanks h2 { margin: 18px 0; font-size: clamp(70px, 13vw, 110px); }
+#thanks h2 { margin: 18px 0; font-size: clamp(44px, 10vw, 78px); }
 #thanks-desc { max-width: 29em; }
 #again, #finish { width: min(100%, 380px); }
 #finish { color: #fff; }
 
 @media (max-width:650px) {
   body[data-scene='venue'] #background-stage { background-image: url('assets/landing-venue-mobile.jpg'); }
-  #welcome h1 { font-size: clamp(64px, 21vw, 112px); margin-bottom: 24px; }
+  #welcome h1 { font-size: clamp(84px, 28vw, 148px); margin-bottom: 24px; }
   .name-line { display: block; }
   .name-line + .name-line::before { content: none; }
   h1 em { font-size: .92em; line-height: 1.02; }
