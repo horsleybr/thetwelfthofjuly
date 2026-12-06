@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="image" href="assets/landing-venue-mobile.jpg" media="(max-width:650px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/landing-venue.jpg" media="(min-width:651px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/landing-colour-mobile.jpg" media="(max-width:650px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/landing-colour.jpg" media="(min-width:651px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff" href="assets/brygada-1918-regular.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="assets/luxurious-script.woff" crossorigin>
 <title>Bethany &amp; Ryan’s wedding · Preview</title>
@@ -32,8 +32,12 @@
   src: url('assets/luxurious-script.woff') format('woff');
 }
 :root {
-  --ink: #832B47;
+  --mulberry: #832B47;
   --olive: #6F633B;
+  --ink: var(--olive);
+  --selected: #e8e8d3;
+  --rule: #6f633b80;
+  --rule-light: #6f633b50;
   --paper: #FBF3EF;
   --pink: #E0AA9E;
   --pistachio: #C3C495;
@@ -79,7 +83,7 @@ p { line-height: 1.55; }
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #353326 url('assets/landing-venue.jpg') center/cover no-repeat;
+  background: #353326 url('assets/landing-colour.jpg') center/cover no-repeat;
 }
 #background-stage video, #background-stage .veil {
   position: absolute;
@@ -94,7 +98,13 @@ p { line-height: 1.55; }
     linear-gradient(180deg, #15180f4d 0%, #15180f12 27%, #15180f80 57%, #15180fd9 100%),
     rgba(111, 99, 59, .18);
 }
-body[data-scene='food'] { --ink: var(--olive); }
+body[data-view='welcome'] .veil { background: none; }
+body[data-scene='food'] {
+  --ink: var(--mulberry);
+  --selected: #f2dce5;
+  --rule: #832b4780;
+  --rule-light: #832b4750;
+}
 body[data-scene='food'] #background-stage { background-image: url('assets/poster.jpg'); }
 body[data-scene='food'] .veil { background: #2424164d; }
 .site-imprint {
@@ -104,7 +114,7 @@ body[data-scene='food'] .veil { background: #2424164d; }
   left: clamp(24px, 5vw, 64px);
   color: #fff;
 }
-.imprint-monogram { font: italic 43px/1 Georgia, serif; letter-spacing: -.09em; }
+.imprint-monogram { font: italic 43px/1 var(--body); letter-spacing: -.09em; }
 #motion {
   position: absolute;
   z-index: 3;
@@ -126,11 +136,16 @@ main { position: relative; z-index: 2; min-height: 100svh; padding: 100px 24px 4
   margin: 0 auto;
   padding: clamp(25px, 5vw, 48px);
   background: var(--paper);
-  border-top: 4px solid var(--pink);
+  border-top: 4px solid var(--pistachio);
   box-shadow: 0 12px 40px #15180f26;
 }
 .eyebrow { font: 500 11px/1.6 var(--body); letter-spacing: .12em; text-transform: uppercase; }
 h2 { margin: 12px 0; font: 400 clamp(36px, 7vw, 52px)/1.15 var(--heading); letter-spacing: -.025em; }
+#rsvp h2, .menu-heading {
+  font: 400 clamp(50px, 10vw, 72px)/1.08 var(--headline);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
 
 /* The invitation opens directly over the film, with room left above the names. */
 body[data-view='welcome'] main, body[data-view='thanks'] main { padding: 0; }
@@ -155,13 +170,14 @@ body[data-view='welcome'] .panel, body[data-view='thanks'] .panel {
 #welcome h1 {
   width: 100%;
   margin: 0 0 26px;
-  font: 400 clamp(112px, 14vw, 190px)/1.02 var(--headline);
+  font: 400 clamp(112px, 14vw, 190px)/.88 var(--headline);
   letter-spacing: 0;
-  text-shadow: 0 2px 24px #11150d26;
+  text-shadow: 0 1px 3px #0009, 0 3px 16px #0008;
 }
 .name-line { display: inline; }
 .name-line + .name-line::before { content: ' '; }
 h1 em { display: block; font-weight: 400; font-style: normal; }
+#welcome-date, .venue-name, #welcome-status, .imprint-monogram { text-shadow: 0 1px 4px #000, 0 2px 9px #0009; }
 #welcome-date { margin: 0; font: 14px/1.6 var(--body); letter-spacing: .04em; }
 .venue-name { display: block; margin-top: 4px; font: 11px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; }
 #heading-hu { max-width: 28em; margin: -10px 0 19px; font: italic 23px/1.2 var(--heading); }
@@ -194,7 +210,7 @@ h1 em { display: block; font-weight: 400; font-style: normal; }
 
 /* Keep complete dish descriptions visible and the entire row selectable. */
 #rsvp-desc { margin-bottom: 17px; font-size: 16px; }
-.demo { margin: 16px 0; padding: 10px 13px; background: #efdfd7; font: 13px/1.5 var(--body); }
+.demo { margin: 16px 0; padding: 10px 13px; background: var(--selected); font: 13px/1.5 var(--body); }
 .required-note { font: 12px/1.5 var(--body); margin: 20px 0 14px; }
 .required-field::after { content: ' *'; }
 label[for] { display: block; margin: 19px 0 7px; line-height: 1.4; }
@@ -214,8 +230,6 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   margin: 0 0 25px;
   padding-top: 21px;
   border-top: 2px solid var(--ink);
-  font: italic 400 clamp(29px, 6vw, 39px)/1.18 var(--heading);
-  letter-spacing: -.02em;
 }
 .meal-group { margin: 0 0 28px; }
 .meal-group legend, .details-heading {
@@ -224,7 +238,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   letter-spacing: .15em;
   text-transform: uppercase;
 }
-.meal-options { display: grid; min-width: 0; border-top: 1px solid #6f633b80; }
+.meal-options { display: grid; min-width: 0; border-top: 1px solid var(--rule); }
 .meal-option {
   display: flex;
   min-width: 0;
@@ -232,7 +246,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   align-items: center;
   gap: 14px;
   padding: 16px 5px;
-  border-bottom: 1px solid #6f633b50;
+  border-bottom: 1px solid var(--rule-light);
   cursor: pointer;
 }
 .meal-option input {
@@ -247,13 +261,12 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .meal-content strong { display: block; font: 500 21px/1.25 var(--heading); }
 .meal-description, .meal-translation { display: block; margin-top: 6px; font: 14px/1.5 var(--body); }
 .meal-translation { font-style: italic; }
-.meal-option:has(input:checked) { background: #e8e8d3; box-shadow: inset 3px 0 var(--ink); padding-left: 12px; }
+.meal-option:has(input:checked) { background: var(--selected); box-shadow: inset 3px 0 var(--ink); padding-left: 12px; }
 .meal-option:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 .meal-group.incomplete .meal-options { outline: 1px solid var(--ink); }
-.details-heading { border-top: 1px solid #6f633b80; padding-top: 15px; margin-bottom: 5px; }
+.details-heading { border-top: 1px solid var(--rule); padding-top: 15px; margin-bottom: 5px; }
 #food label[for='diet'] { margin-top: 0; }
-body[data-scene='food'] .panel { border-top-color: var(--pistachio); }
-body[data-scene='food'] .demo { background: #e8e8d3; }
+body[data-scene='food'] .panel { border-top-color: var(--mulberry); }
 #submit, #again { margin-top: 18px; }
 .back { min-height: 44px; margin-top: 7px; padding: 10px; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .status { font: 14px/1.5 var(--body); }
@@ -265,11 +278,11 @@ body[data-scene='food'] .demo { background: #e8e8d3; }
 #finish { color: #fff; }
 
 @media (max-width:650px) {
-  body[data-scene='venue'] #background-stage { background-image: url('assets/landing-venue-mobile.jpg'); }
+  body[data-scene='venue'] #background-stage { background-image: url('assets/landing-colour-mobile.jpg'); }
   #welcome h1 { font-size: clamp(84px, 28vw, 148px); margin-bottom: 24px; }
   .name-line { display: block; }
   .name-line + .name-line::before { content: none; }
-  h1 em { font-size: .92em; line-height: 1.02; }
+  h1 em { font-size: .92em; }
   #welcome, #thanks { padding-left: 24px; padding-right: 24px; }
   body[data-view='rsvp'] #background-stage {
     position: relative;
@@ -288,7 +301,7 @@ body[data-scene='food'] .demo { background: #e8e8d3; }
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: #353326 url('assets/landing-venue.jpg') center/cover no-repeat;
+    background: #353326 url('assets/landing-colour.jpg') center/cover no-repeat;
   }
   body[data-view='welcome'] #mobile-wallpaper, body[data-view='thanks'] #mobile-wallpaper { display: none; }
   body[data-scene='food'] #mobile-wallpaper { background-image: url('assets/poster.jpg'); }
@@ -311,15 +324,15 @@ body[data-scene='food'] .demo { background: #e8e8d3; }
   <canvas id="mobile-wallpaper-canvas"></canvas><div class="wallpaper-tint"></div>
 </div>
 <div id="background-stage">
-<video id="reel" autoplay muted loop playsinline preload="auto" poster="assets/landing-venue.jpg" aria-hidden="true"></video>
+<video id="reel" autoplay muted loop playsinline preload="auto" poster="assets/landing-colour.jpg" aria-hidden="true"></video>
 <script>
 /* Start the visible venue film as soon as its element is parsed, before RSVP setup. */
 (()=>{
   const v=document.getElementById('reel');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phone=matchMedia('(max-width:650px)').matches;
-  if(phone)v.poster='assets/landing-venue-mobile.jpg';
-  const sources=phone?['assets/landing-venue-mobile.mp4','assets/landing-venue.mp4','assets/kelmarsh-mobile.mp4']:['assets/landing-venue.mp4','assets/kelmarsh.mp4'];
+  if(phone)v.poster='assets/landing-colour-mobile.jpg';
+  const sources=phone?['assets/landing-colour-mobile.mp4','assets/landing-colour.mp4','assets/kelmarsh-mobile.mp4']:['assets/landing-colour.mp4','assets/kelmarsh.mp4'];
   let i=0;
   v.defaultMuted=true;v.muted=true;v.playsInline=true;v.autoplay=!reduced;
   v.preload=reduced?'none':'auto';
@@ -337,7 +350,7 @@ body[data-scene='food'] .demo { background: #e8e8d3; }
 <button id="motion" class="motion" type="button">Pause film</button>
 <main><article class="panel">
 <section id="welcome">
-  <h1><span class="name-line">Bethany</span><span class="name-line">&amp; Ryan’s</span> <em>wedding</em></h1>
+  <h1><span class="name-line">Bethany</span><span class="name-line">&amp; Ryan’s</span> <em>Wedding</em></h1>
   <p id="heading-hu" lang="hu" hidden>Bethany és Ryan esküvője</p>
   <p id="welcome-date">Monday, 12 July 2027</p>
   <span class="venue-name">Kelmarsh Hall</span>
@@ -355,7 +368,7 @@ body[data-scene='food'] .demo { background: #e8e8d3; }
 <label class="required-field" for="attendance">Will you be joining us?</label><select id="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select>
 <p id="child-note" class="demo" hidden>The children’s menu is still being finalised. Please check back before accepting for a child.</p>
 <fieldset id="food" hidden>
-<h3 class="menu-heading" id="menu-heading">The wedding breakfast</h3>
+<h3 class="menu-heading" id="menu-heading">The Wedding Breakfast</h3>
 <fieldset class="meal-group" id="starter-group"><legend class="required-field" id="starter-legend">Starter</legend><div id="starter" class="meal-options"></div></fieldset>
 <fieldset class="meal-group" id="course-group"><legend class="required-field" id="course-legend">Main course</legend><div id="course" class="meal-options"></div></fieldset>
 <fieldset class="meal-group" id="dessert-group"><legend class="required-field" id="dessert-legend">Dessert</legend><div id="dessert" class="meal-options"></div></fieldset>
@@ -444,8 +457,8 @@ function syncBackground(){
   if(target==='food')initialiseFoodVideo();
   inactive.pause();inactive.hidden=true;
   active.hidden=false;
-  const expected=target==='food'?'assets/poster.jpg':'assets/landing-venue.jpg';
-  const fallback=target==='food'?'poster.jpg':'landing-venue.jpg';
+  const expected=target==='food'?'assets/poster.jpg':'assets/landing-colour.jpg';
+  const fallback=target==='food'?'poster.jpg':'landing-colour.jpg';
   const probe=new Image();
   probe.onerror=()=>{if(scene===target){active.poster=fallback;document.body.style.backgroundImage='url("'+fallback+'")';by('background-stage').style.backgroundImage='url("'+fallback+'")';wallpaper.style.backgroundImage='url("'+fallback+'")';}};
   probe.src=expected;
@@ -525,7 +538,7 @@ function applyLanguage(){
   attendance.options[0].textContent=t('Please select','Kérjük, válassz');
   attendance.options[1].textContent=t('Joyfully accepts','Örömmel elfogadom');
   attendance.options[2].textContent=t('Regretfully declines','Sajnálattal nem tudok részt venni');
-  setText('#menu-heading','The wedding breakfast','Az esküvői menü');
+  setText('#menu-heading','The Wedding Breakfast','Az esküvői menü');
   setText('#details-heading','The finer details','További tudnivalók');
   setText('#starter-legend','Starter','Előétel');
   setText('#course-legend','Main course','Főétel');
