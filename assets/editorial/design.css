@@ -79,36 +79,44 @@ textarea{resize:vertical}
   .rsvp-fields{margin-top:-1.25rem;margin-right:1.15rem}
 }
 
-/* Kindly Reply: flat pink introduction, paper invitation note, sage form. */
+/* Paper stock shared by the RSVP and menu views. */
+#rsvp, #menu {
+  --reply-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='196'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.37 .56' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .22 0 0 0 0 .20 0 0 0 0 .18 .078 0 0 0 -.026'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background: #fffefa;
+}
+body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffefa}
 #rsvp {
   position: relative;
   --reply-pink: #E2B3A9;
   --reply-sage: #959B83;
-  --reply-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='196'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.37 .56' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .22 0 0 0 0 .20 0 0 0 0 .18 .078 0 0 0 -.026'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background: #fffefa;
+  background-image: var(--reply-paper);
 }
+#rsvp > .media video {filter: none}
 #rsvp .reply-intro {
   position: static;
   grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  margin-inline: clamp(.375rem, 1.5vw, 1rem);
+  margin-top: .65rem;
   padding-bottom: 1.25rem;
   background: var(--reply-pink);
 }
 #rsvp .reply-intro h2 {text-shadow: none}
-#rsvp .reply-intro .translated {color: var(--wine)}
-#rsvp .reply-intro .editorial-photo {margin-top: .25rem}
+#rsvp .reply-intro .editorial-photo {
+  margin-top: .25rem;
+  filter: grayscale(1);
+}
 #rsvp .reply-mark {
   inset: clamp(.85rem, 4vw, 1.6rem) auto auto var(--edge);
   width: clamp(2.65rem, 10vw, 4.6rem);
 }
-#rsvp #rsvp-desc {color: var(--wine)}
+#rsvp #rsvp-desc, #rsvp .reply-intro .translated {color: white}
 #rsvp .rsvp-fields {
   --reply-field-width: min(calc(100% - var(--edge) - var(--edge)), 43rem);
   margin: 0;
   max-width: none;
   padding: 0 0 1.35rem;
-  background: radial-gradient(ellipse at 91% 7%, #d7d9c57a, transparent 62%),
-    linear-gradient(155deg, #adb19b 0%, var(--reply-sage) 48%, #7c856e 100%);
-  color: #1d2119;
+  background: var(--reply-sage) url("green-back.png") center / 100% 100% no-repeat;
+  color: white;
 }
 #rsvp .rsvp-fields > * {
   display: block;
@@ -147,3 +155,19 @@ textarea{resize:vertical}
   color: white;
 }
 #rsvp .rsvp-spacer {display: none}
+
+/* The menu keeps its separate step and editorial layout. */
+#menu .menu-hero, #menu .guest-strip {background: var(--mulberry)}
+#menu .editorial h2 {text-shadow: none}
+#menu .starter, #menu .dessert {
+  background: white var(--reply-paper);
+  color: var(--mulberry);
+}
+#menu .main-course, #menu .dietary, #menu .menu-actions {
+  background: var(--paper) var(--reply-paper);
+  color: var(--mulberry);
+}
+#menu .meal-option:has(:checked) {
+  background: #ecd8de;
+  color: var(--wine);
+}

@@ -190,7 +190,7 @@ form.addEventListener('submit', async e => {
     return;
   }
   if (yes && mealIds.some(id => !selectedMeal(id))) {
-    mealIds.forEach(id => by(id+'-group').classList.toggle('incomplete',!selectedMeal(id)));
+    mealIds.forEach(id => by(id).closest('.meal-group')?.classList.toggle('incomplete',!selectedMeal(id)));
     setStatus('Please choose a starter, main course and dessert.','Kérjük, válassz előételt, főételt és desszertet.');
     form.reportValidity();
     return;
