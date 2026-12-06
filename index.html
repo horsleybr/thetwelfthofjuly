@@ -1,426 +1,105 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="image" href="assets/kelmarsh-poster.jpg" fetchpriority="high">
 <title>RSVP | Bethany &amp; Ryan</title>
-<style>
-:root{--ink:#832B47;--paper:#fbf3ef;--pink:#E0AA9E;--green:#242820;--gold:#c1a477}*{box-sizing:border-box}body{margin:0;background:#E0AA9E url("assets/kelmarsh-poster.jpg") center/cover fixed;color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,input,select,textarea{font:inherit}video,.veil{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none} .veil{z-index:1;background:linear-gradient(90deg,#17171088,#17171035,#17171088)}main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:50px 20px}.panel{width:min(100%,510px);background:var(--paper);padding:40px 46px 32px;text-align:center;position:relative;box-shadow:0 14px 50px #0004;outline:1px solid var(--gold);outline-offset:-10px}.mono{font-size:37px;font-style:italic;letter-spacing:-5px;margin:0 0 18px}.mono span{font-size:23px;color:#a98264;letter-spacing:-1px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;line-height:1.6}.ornament{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:20px auto;width:150px}.ornament:before,.ornament:after{content:'';height:1px;background:var(--gold);flex:1}h1{color:var(--ink);font-size:clamp(43px,7vw,66px);letter-spacing:-.065em;font-weight:400;line-height:.98;margin:18px 0}h1 em{display:block;font-weight:400}h2{font-size:30px;font-weight:400;margin-bottom:8px}p{line-height:1.6}button{cursor:pointer;border:0;background:var(--ink);color:white;padding:14px 20px;min-height:48px;width:100%;letter-spacing:.05em}button:disabled{opacity:.55;cursor:not-allowed}button:hover{background:#472332}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #947b45;outline-offset:3px}.start{margin:18px 0 5px}.foot{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 0}form{text-align:left}label{display:block;font-size:15px;margin:18px 0 6px}select,input,textarea{width:100%;padding:12px;background:white;color:#4b2939;border:1px solid #c9b6ac;border-radius:0;min-height:46px}textarea{resize:vertical}fieldset{border:0;margin:0;padding:0}.back{background:transparent;color:var(--ink);font-size:14px;text-decoration:underline;padding:5px;min-height:35px}.demo{font:11px Arial,sans-serif;letter-spacing:.06em;color:#6a605a;background:#eee0c8;padding:9px;margin:14px 0;line-height:1.5}.motion{position:fixed;bottom:12px;right:12px;width:auto;padding:8px 12px;min-height:35px;background:#191913cc;font:12px Arial,sans-serif;z-index:3}.status{font-size:14px}.hidden,[hidden]{display:none!important}@media(max-width:550px){main{padding:24px 14px 55px}.panel{padding:32px 25px 25px}.mono{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){video{display:none}}
-.meal-detail{font-size:14px;line-height:1.4;margin:4px 0 0;overflow-wrap:anywhere;color:var(--ink)}
-
-.meal-group{margin:22px 0 0;padding:0;min-width:0}
-.meal-group legend{font-size:17px;font-weight:400;margin:0 0 9px;padding:0}
-.meal-options{display:grid;gap:8px;min-width:0}
-.meal-option{display:flex;align-items:flex-start;gap:11px;cursor:pointer;margin:0;padding:12px;border:1px solid #c9b6ac;background:white;color:#4b2939;border-radius:2px;line-height:1.4;min-width:0}
-.meal-option input[type=radio]{appearance:auto;accent-color:var(--ink);width:17px;height:17px;min-height:0;margin:3px 0 0;padding:0;flex:0 0 17px}
-.meal-content{min-width:0;flex:1;overflow-wrap:anywhere}
-.meal-content strong{display:block;font-weight:600;font-size:15px}
-.meal-description,.meal-translation{display:block;font-size:14px;margin-top:4px;white-space:normal}
-.meal-translation{border-top:1px solid #e5d8d3;margin-top:8px;padding-top:7px;font-style:italic}
-.meal-option:has(input:checked){border-color:var(--ink);background:#f7e9eb;box-shadow:inset 0 0 0 1px var(--ink)}
-.meal-option:focus-within{outline:2px solid #947b45;outline-offset:2px}
-
-.required-field::after{content:" *";color:var(--ink);font-weight:bold}
-.required-note{font-size:13px;color:var(--ink);margin:14px 0 6px}
-.meal-group.incomplete legend{color:#832B47;font-weight:600}
-.meal-group.incomplete .meal-option{border-color:#832B47}
-
-/* A translucent pink wash preserves detail in the monochrome venue film. */
-body[data-scene="venue"] .veil{background:linear-gradient(90deg,rgba(18,24,15,.18),rgba(18,24,15,.04),rgba(18,24,15,.18)),rgba(224,170,158,.40)}
-body[data-scene="food"] .veil{background:linear-gradient(90deg,#17171088,#17171035,#17171088)}
-body[data-scene="food"]{--ink:#6F633B;background-image:url("assets/poster.jpg")}
-body[data-scene="food"] select,body[data-scene="food"] textarea,body[data-scene="food"] .meal-option{color:var(--ink)}
-body[data-scene="food"] .meal-option:has(input:checked){background:#E8E8D3}
-body[data-scene="food"] button:hover:not(.back):not(.motion){background:#554B2C}
-body[data-scene="food"] .meal-group.incomplete legend{color:var(--ink)}
-body[data-scene="food"] .meal-group.incomplete .meal-option{border-color:var(--ink)}
-body[data-scene="food"] .demo{background:#E8E8D3;color:var(--ink)}
-body[data-scene="food"] .mono span{color:var(--ink)}
-.dashboard-link{display:inline-block;color:var(--ink);font:11px Arial,sans-serif;margin-top:16px;text-decoration:underline;text-underline-offset:3px;opacity:.8}
-.dashboard-link:hover,.dashboard-link:focus-visible{opacity:1}
-
-/* Preserve the original full-screen desktop treatment. On phones, place the
-   widescreen video above the form instead of hiding it behind the form. */
-#background-stage{display:contents}
-@media(max-width:650px){
-  html{scroll-padding-top:calc(min(56.25vw,240px) + 14px)}
-  body{background:#E0AA9E!important}
-  body[data-scene="food"]{background:#C3C495!important}
-  #background-stage{
-    display:block;position:sticky;top:0;z-index:4;width:100%;
-    height:min(56.25vw,240px);overflow:hidden;
-    background:#242820 url("assets/kelmarsh-poster.jpg") center/cover no-repeat;
-    box-shadow:0 3px 12px #0002;
-  }
-  body[data-scene="food"] #background-stage{background-image:url("assets/poster.jpg")}
-  #background-stage video,#background-stage .veil{position:absolute;inset:0;width:100%;height:100%}
-  #background-stage video{object-fit:contain;background:#242820}
-  body[data-scene="food"] #background-stage .veil{background:rgba(23,23,16,.10)}
-  #background-stage .motion{position:absolute;bottom:8px;right:8px;font-size:11px;padding:6px 9px;min-height:32px}
-  main{min-height:0;display:block;padding:12px 12px 32px}
-  .panel{width:min(100%,510px);margin:0 auto;padding:27px 24px 25px;box-shadow:0 4px 20px #0002}
-  .meal-option,.meal-group,select,textarea,button{scroll-margin-top:12px}
-}
-@media(max-width:650px) and (max-height:450px){
-  html{scroll-padding-top:12px}
-  #background-stage{position:relative}
-}
-
-/* On phones use the active header video's decoded frames as a second, ambient
-   background. The original HD video is still downloaded/decoded only once. */
-#mobile-wallpaper{display:none}
-@media(max-width:650px){
-  #mobile-wallpaper{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:#242820 url("assets/kelmarsh-poster.jpg") center/cover no-repeat}
-  body[data-scene="food"] #mobile-wallpaper{background-image:url("assets/poster.jpg")}
-  #mobile-wallpaper-canvas,#mobile-wallpaper .wallpaper-tint{position:absolute;inset:0;width:100%;height:100%}
-  #mobile-wallpaper-canvas{visibility:hidden}
-  #mobile-wallpaper-canvas.has-frame{visibility:visible}
-  #mobile-wallpaper .wallpaper-tint{background:linear-gradient(90deg,rgba(18,24,15,.18),rgba(18,24,15,.04),rgba(18,24,15,.18)),rgba(224,170,158,.40)}
-  body[data-scene="food"] #mobile-wallpaper .wallpaper-tint{background:rgba(23,23,16,.30)}
-  @media(prefers-reduced-motion:reduce){#mobile-wallpaper-canvas{display:none}}
-}
-</style>
+<link rel="stylesheet" href="assets/editorial/design.css">
+<script src="assets/editorial/rsvp.js" defer></script>
 </head>
-<body data-scene="venue">
-<div id="mobile-wallpaper" aria-hidden="true">
-  <canvas id="mobile-wallpaper-canvas"></canvas><div class="wallpaper-tint"></div>
-</div>
-<div id="background-stage">
-<video id="reel" autoplay muted loop playsinline preload="auto" poster="assets/kelmarsh-poster.jpg" aria-hidden="true"></video>
-<script>
-/* Start the visible venue film as soon as its element is parsed, before RSVP setup. */
-(()=>{
-  const v=document.getElementById('reel');
-  const phone=matchMedia('(max-width:650px)').matches;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sources=phone?['assets/kelmarsh-mobile.mp4','kelmarsh-mobile.mp4','assets/kelmarsh.mp4','kelmarsh.mp4']:['assets/kelmarsh.mp4','kelmarsh.mp4'];
-  let i=0;
-  v.defaultMuted=true;v.muted=true;v.playsInline=true;v.autoplay=!reduced;
-  v.preload=reduced?'none':'auto';
-  const start=()=>{v.src=sources[i];if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!v.hidden)v.play().catch(()=>{});};
-  v.addEventListener('error',()=>{if(i+1<sources.length){i++;start();}});
-  start();
-})();
-</script>
-<video id="food-reel" muted loop playsinline preload="none" poster="assets/poster.jpg" aria-hidden="true" hidden></video>
-<div class="veil"></div>
-<button id="motion" class="motion" type="button">Pause background</button>
-</div>
-<main><article class="panel">
-<div class="mono" aria-label="Bethany and Ryan">B<span>&amp;</span>R</div>
-<section id="welcome">
-<div class="eyebrow" id="welcome-eyebrow">The wedding of Bethany &amp; Ryan</div>
-<h1>The Twelfth <em>of July</em></h1>
-<p id="heading-hu" hidden>Július tizenkettedike</p>
-<div class="ornament">◇</div>
-<div class="eyebrow">Kelmarsh Hall · Northamptonshire</div>
-<p id="welcome-date">Monday, 12 July 2027<br>We look forward to celebrating with you.</p>
-<button class="start" id="start">RSVP &amp; Menu Selection →</button>
-<p class="status" id="welcome-status" aria-live="polite"></p>
-<div class="foot" id="with-love">With love, Bethany &amp; Ryan</div>
-<a id="dashboard-link" class="dashboard-link" href="https://wedding-rsvp-dashboard.ryanhorsley6.workers.dev/" target="_blank" rel="noopener noreferrer">Couple’s private dashboard ↗</a>
-</section>
-<section id="rsvp" hidden>
-<div class="eyebrow">The Twelfth of July</div><h2>Kindly reply</h2>
-<p id="rsvp-desc">Confirm your attendance and choose your wedding breakfast.</p>
-<div class="demo" id="private-note">Only guests listed on your private invitation can reply here.</div>
-<form id="form">
-<p class="required-note" id="required-note">Fields marked * are required.</p>
-<label class="required-field" for="guest">Your name</label><select id="guest" required><option value="">Please select</option></select>
-<label class="required-field" for="attendance">Will you be joining us?</label><select id="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select>
-<p id="child-note" class="demo" hidden>The children’s menu is still being finalised. Please check back before accepting for a child.</p>
-<fieldset id="food" hidden>
-<fieldset class="meal-group" id="starter-group"><legend class="required-field" id="starter-legend">Starter</legend><div id="starter" class="meal-options"></div></fieldset>
-<fieldset class="meal-group" id="course-group"><legend class="required-field" id="course-legend">Main course</legend><div id="course" class="meal-options"></div></fieldset>
-<fieldset class="meal-group" id="dessert-group"><legend class="required-field" id="dessert-legend">Dessert</legend><div id="dessert" class="meal-options"></div></fieldset>
-<label for="diet">Dietary requirements or allergies (optional)</label><textarea id="diet" maxlength="1000" rows="2" placeholder="Optional"></textarea>
-</fieldset>
-<p class="status" id="status" aria-live="polite"></p>
-<button type="submit" id="submit">Submit my RSVP</button>
-<button class="back" type="button" id="back">Return to welcome</button></form>
-</section>
-<section id="thanks" hidden><div class="eyebrow">The Twelfth of July</div><h2>Thank you</h2><p id="thanks-desc">Your RSVP has been received. Thank you for letting us know.</p><button id="again">Reply for another guest</button><button class="back" id="finish" type="button">Return to welcome</button></section>
-</article></main>
-<script>
-const by=id=>document.getElementById(id);
-const video=by('reel'),motion=by('motion'),form=by('form'),food=by('food'),attendance=by('attendance'),guest=by('guest'),start=by('start'),submit=by('submit');
-const foodVideo=by('food-reel');
-function initialiseFoodVideo(){
-  if(foodVideo.hasAttribute('src'))return;
-  foodVideo.defaultMuted=true;foodVideo.muted=true;foodVideo.playsInline=true;
-  foodVideo.addEventListener('error',()=>{
-    if(foodVideo.getAttribute('src')==='assets/catering.mp4'){
-      foodVideo.src='catering.mp4';
-      if(!foodVideo.hidden&&!manualPaused&&!reducedMotion.matches)foodVideo.play().catch(()=>{});
-    }
-  });
-  foodVideo.src='assets/catering.mp4';
-}
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let scene=null,manualPaused=false;
-const mobileLayout=matchMedia('(max-width: 650px)');
-const wallpaper=by('mobile-wallpaper'),mirrorCanvas=by('mobile-wallpaper-canvas');
-let mirrorContext=null;
-try{mirrorContext=mirrorCanvas.getContext('2d',{alpha:false});}catch{}
-let mirrorRAF=0,lastMirrorDraw=0,mirrorEnabled=false;
-function stopMirror(){
-  if(mirrorRAF)cancelAnimationFrame(mirrorRAF);
-  mirrorRAF=0;
-}
-function mirrorAllowed(){return mobileLayout.matches&&!reducedMotion.matches&&!document.hidden&&!!mirrorContext;}
-function drawMirror(){
-  if(!mirrorAllowed())return false;
-  const active=currentVideo();
-  if(active.readyState<2||!active.videoWidth||!active.videoHeight)return false;
-  if(!mirrorEnabled){if(active.paused||active.currentTime<.6)return false;mirrorEnabled=true;}
-  const w=wallpaper.clientWidth,h=wallpaper.clientHeight;
-  if(!w||!h)return false;
-  const factor=Math.min(1,400/w,720/h),cw=Math.max(1,Math.round(w*factor)),ch=Math.max(1,Math.round(h*factor));
-  if(mirrorCanvas.width!==cw||mirrorCanvas.height!==ch){mirrorCanvas.width=cw;mirrorCanvas.height=ch;}
-  const ratio=Math.max(cw/active.videoWidth,ch/active.videoHeight);
-  const dw=active.videoWidth*ratio,dh=active.videoHeight*ratio;
-  try{
-    mirrorContext.drawImage(active,(cw-dw)/2,(ch-dh)/2,dw,dh);
-    mirrorCanvas.classList.add('has-frame');return true;
-  }catch{return false;}
-}
-function mirrorTick(now){
-  mirrorRAF=0;
-  if(!mirrorAllowed()||currentVideo().paused)return;
-  if(now-lastMirrorDraw>=125){drawMirror();lastMirrorDraw=now;}
-  mirrorRAF=requestAnimationFrame(mirrorTick);
-}
-function refreshMirror(reset=false){
-  stopMirror();
-  if(reset){mirrorCanvas.classList.remove('has-frame');mirrorEnabled=false;}
-  if(!mirrorAllowed()){if(reducedMotion.matches)mirrorCanvas.classList.remove('has-frame');return;}
-  drawMirror();
-  if(!currentVideo().paused)mirrorRAF=requestAnimationFrame(mirrorTick);
-}
-function currentVideo(){return scene==='food'?foodVideo:video;}
-function updateMotionButton(){motion.textContent=currentVideo().paused?'Play background':'Pause background';}
-function playCurrent(){
-  if(reducedMotion.matches||manualPaused)return;
-  const active=currentVideo();
-  active.play().then(()=>{if(active===currentVideo())updateMotionButton();}).catch(()=>{if(active===currentVideo())updateMotionButton();});
-}
-function syncBackground(){
-  const target=!by('rsvp').hidden&&!food.hidden?'food':'venue';
-  if(scene===target)return;
-  scene=target;
-  document.body.dataset.scene=target;
-  document.body.style.backgroundImage='';
-  by('background-stage').style.backgroundImage='';
-  wallpaper.style.backgroundImage='';
-  mirrorCanvas.classList.remove('has-frame');mirrorEnabled=false;
-  const active=currentVideo(),inactive=target==='food'?video:foodVideo;
-  if(target==='food')initialiseFoodVideo();
-  inactive.pause();inactive.hidden=true;
-  active.hidden=false;
-  const expected=target==='food'?'assets/poster.jpg':'assets/kelmarsh-poster.jpg';
-  const fallback=target==='food'?'poster.jpg':'kelmarsh-poster.jpg';
-  const probe=new Image();
-  probe.onerror=()=>{if(scene===target){active.poster=fallback;document.body.style.backgroundImage='url("'+fallback+'")';by('background-stage').style.backgroundImage='url("'+fallback+'")';wallpaper.style.backgroundImage='url("'+fallback+'")';}};
-  probe.src=expected;
-  if(reducedMotion.matches||manualPaused)active.pause();else playCurrent();
-  updateMotionButton();refreshMirror(true);
-}
-const API='https://wedding-rsvp-api.ryanhorsley6.workers.dev';
-const fragment=location.hash.slice(1);
-const token=/^[A-Za-z0-9_-]{43}$/.test(fragment)?fragment:(new URLSearchParams(fragment).get('invite')||'');
-const tokenValid=/^[A-Za-z0-9_-]{43}$/.test(token);
-by('dashboard-link').hidden=tokenValid;
-if(/^https?:$/.test(location.protocol)){
-  const clean=location.pathname+(tokenValid?'#'+token:'');
-  if(location.search||location.hash!==(tokenValid?'#'+token:''))history.replaceState(null,'',clean);
-}
-let household=null, busy=false, bilingual=false;
-const t=(english,hungarian)=>bilingual?english+' / '+hungarian:english;
-const setText=(selector,english,hungarian)=>document.querySelector(selector).textContent=t(english,hungarian);
-function applyLanguage(){
-  bilingual=household?.language==='en-hu';
-  if(!bilingual)return;
-  by('heading-hu').hidden=false;
-  setText('#welcome-eyebrow','The wedding of Bethany & Ryan','Bethany és Ryan esküvője');
-  setText('#welcome-date','Monday, 12 July 2027 · We look forward to celebrating with you.','2027. július 12., hétfő · Örömmel várunk az ünneplésre!');
-  setText('#start','RSVP & Menu Selection →','Visszajelzés és menüválasztás →');
-  setText('#with-love','With love, Bethany & Ryan','Szeretettel, Bethany és Ryan');
-  setText('#rsvp h2','Kindly reply','Kérjük, jelezd vissza');
-  setText('#rsvp-desc','Confirm your attendance and choose your wedding breakfast.','Jelezd, hogy részt veszel-e, és válaszd ki az esküvői menüdet.');
-  setText('#private-note','Only guests listed on your private invitation can reply here.','Csak a meghívódon szereplő vendégek adhatnak visszajelzést.');
-  setText('label[for="guest"]','Your name','Neved');
-  setText('label[for="attendance"]','Will you be joining us?','Velünk ünnepelsz?');
-  attendance.options[0].textContent=t('Please select','Kérjük, válassz');
-  attendance.options[1].textContent=t('Joyfully accepts','Örömmel elfogadom');
-  attendance.options[2].textContent=t('Regretfully declines','Sajnálattal nem tudok részt venni');
-  setText('#starter-legend','Starter','Előétel');
-  setText('#course-legend','Main course','Főétel');
-  setText('#dessert-legend','Dessert','Desszert');
-  setText('label[for="diet"]','Dietary requirements or allergies (optional)','Étrendi igények vagy allergiák (nem kötelező)');
-  setText('#required-note','Fields marked * are required.','A *-gal jelölt mezők kitöltése kötelező.');
-  by('diet').placeholder=t('Optional','Nem kötelező');
-  setText('#submit','Submit my RSVP','Visszajelzés elküldése');
-  setText('#back','Return to welcome','Vissza a kezdőlapra');
-  setText('#thanks h2','Thank you','Köszönjük');
-  setText('#thanks-desc','Your RSVP has been received. Thank you for letting us know.','Megkaptuk a visszajelzésed. Köszönjük, hogy jelezted!');
-  setText('#again','Reply for another guest','Másik vendég visszajelzése');
-  setText('#finish','Return to welcome','Vissza a kezdőlapra');
-}
-function show(id){
-  ['welcome','rsvp','thanks'].forEach(x=>by(x).hidden=x!==id);
-  const focus=by(id).querySelector('h1,h2');
-  focus.tabIndex=-1;focus.focus({preventScroll:true});
-  syncBackground();
-}
-function update(){
-  const yes=attendance.value==='yes';
-  const member=household?.guests.find(g=>String(g.id)===guest.value);
-  const pending=Boolean(yes&&member?.is_child&&!household?.child_menu_ready);
-  food.hidden=!yes||pending;food.disabled=!yes||pending;
-  by('child-note').hidden=!pending;
-  if(!yes||pending)food.querySelectorAll('.incomplete').forEach(el=>el.classList.remove('incomplete'));
-  submit.disabled=busy||pending||!household?.guests.some(g=>!g.completed);
-  syncBackground();
-}
-function selectedMeal(id){
-  return by(id).querySelector('input:checked')?.value || '';
-}
-function options(el,items,translations){
-  el.replaceChildren();
-  items.forEach((item,i)=>{
-    const label=document.createElement('label');
-    label.className='meal-option';
-    const radio=document.createElement('input');
-    radio.type='radio';radio.name=el.id;radio.value=item;radio.required=true;
-    const content=document.createElement('span');content.className='meal-content';
-    const name=document.createElement('strong');
-    const comma=item.indexOf(',');
-    name.textContent=comma<0?item:item.slice(0,comma);
-    content.append(name);
-    if(comma>=0){
-      const desc=document.createElement('span');desc.className='meal-description';
-      desc.textContent=item.slice(comma+1).trim();
-      content.append(desc);
-    }
-    if(translations?.[i]){
-      const translated=document.createElement('span');translated.className='meal-translation';
-      translated.lang='hu';translated.textContent=translations[i];content.append(translated);
-    }
-    label.append(radio,content);el.append(label);
-  });
-}
-async function api(path,payload={}){
-  const res=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,...payload}),cache:'no-store',referrerPolicy:'no-referrer'});
-  const data=await res.json();
-  if(!res.ok){const e=new Error(data.error||'Unable to process your request');e.status=res.status;throw e;}
-  return data;
-}
-function displayHousehold(){
-  form.querySelectorAll('.incomplete').forEach(el=>el.classList.remove('incomplete'));
-  guest.replaceChildren(new Option(t('Please select','Kérjük, válassz'),''));
-  household.guests.forEach(g=>{
-    const o=new Option(g.full_name+(g.is_child?' ('+t('Child','Gyermek')+')':'')+(g.completed?' — '+t('already responded','már válaszolt'):''),String(g.id));
-    o.disabled=Boolean(g.completed);guest.add(o);
-  });
-  options(by('starter'),household.menu.starter,household.menu_hu?.starter);
-  options(by('course'),household.menu.main_course,household.menu_hu?.main_course);
-  options(by('dessert'),household.menu.dessert,household.menu_hu?.dessert);
-  const remaining=household.guests.some(g=>!g.completed);
-  submit.disabled=!remaining;
-  by('status').textContent=remaining?'':t('Everyone on this invitation has already responded. Thank you!','A meghívó minden vendége válaszolt. Köszönjük!');
-  return remaining;
-}
-async function openInvitation(){
-  if(busy)return;
-  if(!tokenValid){by('welcome-status').textContent='Please scan the private QR code printed on your invitation to RSVP.';return;}
-  busy=true;start.disabled=true;by('again').disabled=true;
-  by('welcome-status').textContent=t('Loading your invitation…','Meghívód betöltése…');
-  try{
-    household=await api('/api/household');applyLanguage();
-    form.reset();displayHousehold();show('rsvp');
-    by('welcome-status').textContent='';
-  }catch(e){
-    show('welcome');
-    by('welcome-status').textContent=e.status===404?t('This invitation is invalid. Please ask Bethany or Ryan for your link.','A meghívó érvénytelen. Kérj új linket Bethanytól vagy Ryantől.'):t('We could not load your invitation. Please try again.','Nem sikerült betölteni a meghívót. Próbáld újra.');
-  }finally{busy=false;start.disabled=false;by('again').disabled=false;update();}
-}
-start.onclick=openInvitation;
-by('back').onclick=()=>show('welcome');
-by('finish').onclick=()=>show('welcome');
-by('again').onclick=openInvitation;
-attendance.addEventListener('change',update);guest.addEventListener('change',update);update();
-form.addEventListener('invalid',e=>{
-  const group=e.target.closest('.meal-group');
-  if(group)group.classList.add('incomplete');
-  by('status').textContent=t('Please complete every required field before submitting.','Kérjük, töltsd ki az összes kötelező mezőt a küldés előtt.');
-},true);
-form.addEventListener('change',e=>{
-  const group=e.target.closest('.meal-group');
-  if(group&&group.querySelector('input:checked'))group.classList.remove('incomplete');
-  if(form.querySelector('.incomplete')===null&&by('status').textContent===t('Please complete every required field before submitting.','Kérjük, töltsd ki az összes kötelező mezőt a küldés előtt.'))by('status').textContent='';
-});
-form.addEventListener('submit',async e=>{
-  e.preventDefault();if(busy||!household)return;
-  const id=Number(guest.value);
-  if(!household.guests.some(g=>g.id===id&&!g.completed))return;
-  if(attendance.value==='yes'&&household.guests.find(g=>g.id===id)?.is_child&&!household.child_menu_ready)return;
-  const yes=attendance.value==='yes';
-  if(!guest.value||!attendance.value||(yes&&['starter','course','dessert'].some(id=>!selectedMeal(id)))){
-    by('status').textContent=t('Please complete every required field before submitting.','Kérjük, töltsd ki az összes kötelező mezőt a küldés előtt.');
-    form.reportValidity();
-    return;
-  }
-  const payload={guest_id:id,attending:yes,starter:yes?selectedMeal('starter'):null,main_course:yes?selectedMeal('course'):null,dessert:yes?selectedMeal('dessert'):null,dietary_requirements:yes?by('diet').value:''};
-  busy=true;submit.disabled=true;by('back').disabled=true;
-  by('status').textContent=t('Saving your RSVP…','Visszajelzés mentése…');
-  try{
-    const result=await api('/api/rsvp',payload);
-    if(result.saved!==true)throw new Error('Save not confirmed');
-    household.guests.find(g=>g.id===id).completed=1;
-    by('again').hidden=!household.guests.some(g=>!g.completed);
-    form.reset();update();show('thanks');
-    by('status').textContent='';
-  }catch(e){
-    if(e.status===409){
-      try{household=await api('/api/household');displayHousehold();}
-      catch{}
-      by('status').textContent=t('This guest is unavailable or has already responded. Please select another guest if available.','Ez a vendég már válaszolt vagy nem elérhető. Ha lehetséges, válassz másik vendéget.');
-    }else{
-      by('status').textContent=t('We could not confirm your RSVP. Please try again or contact Bethany and Ryan.','Nem sikerült megerősíteni a visszajelzést. Próbáld újra, vagy keresd Bethanyt és Ryant.');
-    }
-  }finally{busy=false;by('back').disabled=false;update();}
-});
-if(!tokenValid)by('welcome-status').textContent='Please use the QR code on your invitation to RSVP.';
-else {
-  busy=true;start.disabled=true;
-  api('/api/household').then(data=>{household=data;applyLanguage();})
-  .catch(()=>{})
-  .finally(()=>{busy=false;start.disabled=false;update();});
-}
-[video,foodVideo].forEach(v=>{
-  v.addEventListener('play',()=>{if(v===currentVideo()){updateMotionButton();refreshMirror();}});
-  v.addEventListener('pause',()=>{if(v===currentVideo()){updateMotionButton();refreshMirror();}});
-  v.addEventListener('loadeddata',()=>{if(v===currentVideo())refreshMirror();});
-});
-motion.onclick=()=>{
-  const active=currentVideo();
-  if(active.paused){manualPaused=false;playCurrent();}
-  else{manualPaused=true;active.pause();}
-  updateMotionButton();
-};
-function motionPreference(){
-  motion.hidden=reducedMotion.matches;
-  if(reducedMotion.matches){video.pause();foodVideo.pause();}
-  else playCurrent();
-  refreshMirror(true);
-}
-mobileLayout.addEventListener?.('change',()=>refreshMirror(true));
-window.addEventListener('resize',()=>refreshMirror());
-document.addEventListener('visibilitychange',()=>refreshMirror());
-reducedMotion.addEventListener?.('change',motionPreference);
-syncBackground();motionPreference();
-</script>
-</body></html>
+<body>
+<main>
+  <section id="welcome" class="landing">
+    <div class="media monochrome">
+      <video id="landing-video" muted loop playsinline preload="none" poster="assets/editorial/landing-colour.jpg" aria-hidden="true"></video>
+    </div>
+    <button class="motion" type="button" hidden>Play film</button>
+    <img class="landing-mark" src="assets/editorial/br.svg" alt="">
+    <div class="landing-copy">
+      <h1>
+        <span class="sr-only">Bethany &amp; Ryan’s Wedding</span>
+        <svg class="landing-lockup" viewBox="-32 -40 4962 3037" aria-hidden="true" font-family="Romance Delighter" fill="white">
+          <text x="-13.358" y="1177.034" font-size="1609.19">Bethany</text>
+          <text x="1910.437" y="2445.703" font-size="1609.19">Ryan</text>
+          <text x="1385.654" y="1967.73" font-size="951.099">&amp;</text>
+        </svg>
+      </h1>
+      <p id="heading-hu" lang="hu" hidden>Bethany és Ryan esküvője</p>
+      <p class="landing-date" id="welcome-date">Monday, 12 July 2027</p>
+      <p>Kelmarsh Hall · Northamptonshire</p>
+      <button class="action landing-cta" id="start" type="button">RSVP &amp; Menu Selection →</button>
+      <p class="status" id="welcome-status" aria-live="polite"></p>
+      <a id="dashboard-link" class="dashboard-link" href="https://wedding-rsvp-dashboard.ryanhorsley6.workers.dev/" target="_blank" rel="noopener noreferrer">Couple’s private dashboard ↗</a>
+    </div>
+  </section>
+  <form id="form" novalidate>
+    <section id="rsvp" class="frame" hidden>
+      <div class="media monochrome">
+        <video muted loop playsinline preload="none" poster="assets/editorial/landing-colour.jpg" data-source="assets/editorial/landing-colour.mp4" aria-hidden="true"></video>
+        <button class="motion" type="button" hidden>Play film</button>
+      </div>
+      <div class="editorial reply-intro">
+        <h2>Kindly <span class="script">Reply</span><span class="translated" id="reply-hu" lang="hu" hidden>Kérjük, jelezd vissza</span></h2>
+        <img class="editorial-photo" src="assets/editorial/kelmarsh-lobby.jpg" width="1024" height="682" loading="lazy" decoding="async" alt="Inside Kelmarsh Hall">
+        <p class="editorial-desc" id="rsvp-desc">Confirm your attendance and choose your wedding breakfast.</p>
+        <img class="reply-mark" src="assets/editorial/br.svg" alt="">
+      </div>
+      <div class="rsvp-fields">
+        <p class="notes" id="private-note">Only guests listed on your private invitation can reply here.</p>
+        <p class="notes" id="required-note">Fields marked * are required.</p>
+        <label class="required-field field-label" for="guest">Your name</label>
+        <select id="guest" required><option value="">Please select</option></select>
+        <label class="required-field field-label" for="attendance">Will you be joining us?</label>
+        <select id="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select>
+        <p id="child-note" class="notes" hidden>The children’s menu is still being finalised. Please check back before accepting for a child.</p>
+        <div id="reply-status"></div>
+        <button class="action" type="submit" id="reply-submit">Continue →</button>
+        <button class="secondary" type="button" id="back">Return to welcome</button>
+      </div>
+      <div class="rsvp-spacer"></div>
+    </section>
+    <section id="menu" class="frame" hidden>
+      <div class="media">
+        <video muted loop playsinline preload="none" poster="assets/editorial/poster.jpg" data-source="assets/editorial/catering.mp4" aria-hidden="true"></video>
+        <button class="motion" type="button" hidden>Play film</button>
+      </div>
+      <div class="menu-hero">
+        <div class="editorial">
+          <h2 id="menu-heading">The wedding <span class="script">breakfast</span><span class="translated" id="menu-hu" lang="hu" hidden>Az esküvői menü</span></h2>
+          <img class="editorial-photo" src="assets/editorial/wedding-dessert.jpg" width="1024" height="576" loading="lazy" decoding="async" alt="Dessert from Portfolio Events">
+          <p class="editorial-desc" id="menu-desc">Select your starter, main and dessert.</p>
+        </div>
+        <div class="guest-strip">
+          <p id="menu-guest"></p>
+          <button id="menu-back" class="secondary" type="button">← Back to RSVP</button>
+        </div>
+      </div>
+      <fieldset id="food" class="courses" disabled>
+        <div class="meal-group starter" role="group" aria-labelledby="starter-legend"><h3 id="starter-legend">Starter</h3><div id="starter" class="meal-options"></div></div>
+        <div class="meal-group main-course" role="group" aria-labelledby="course-legend"><h3 id="course-legend">Main course</h3><div id="course" class="meal-options"></div></div>
+        <div class="meal-group dessert" role="group" aria-labelledby="dessert-legend"><h3 id="dessert-legend">Dessert</h3><div id="dessert" class="meal-options"></div></div>
+        <div class="dietary">
+          <h3 class="details-heading" id="details-heading">The finer details</h3>
+          <label class="field-label" for="diet">Dietary requirements or allergies (optional)</label>
+          <textarea id="diet" maxlength="1000" rows="2" placeholder="Optional"></textarea>
+        </div>
+      </fieldset>
+      <div class="menu-actions">
+        <div id="menu-status"></div>
+        <button class="action" type="submit" id="submit">Submit my RSVP</button>
+      </div>
+    </section>
+    <p class="status" id="status" aria-live="polite" hidden></p>
+  </form>
+  <section id="thanks" class="thanks" hidden>
+    <p>The Twelfth of July</p>
+    <h2>Thank you</h2>
+    <p id="thanks-desc">Your RSVP has been received. Thank you for letting us know.</p>
+    <button class="action" id="again" type="button">Reply for another guest</button>
+    <button class="secondary" id="finish" type="button">Return to welcome</button>
+  </section>
+</main>
+</body>
+</html>
