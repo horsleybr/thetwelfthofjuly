@@ -45,19 +45,17 @@ textarea{resize:vertical}
 .secondary{background:transparent;border:0;color:inherit;text-decoration:underline;text-underline-offset:.2em;padding:.55rem 0;min-height:44px}
 .notes,.status:not(:empty){margin:.65rem 0}
 .status:empty{margin:0}
-.menu-hero .editorial{padding-bottom:1.6rem}
 .guest-strip{padding:.75rem var(--edge);background:var(--wine);color:white;display:flex;align-items:center;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap}
 .courses{margin:0;padding:0;border:0;min-inline-size:0}
 .meal-group{margin:0;padding:1.2rem var(--edge) 1.6rem;border:0;min-inline-size:0;position:relative}
 .meal-group h3,.details-heading{font-size:var(--course);line-height:1.02;margin:0 0 .55rem}
-.starter{background:var(--dark-olive);color:white}
+.starter{background:white;color:var(--mulberry)}
 .main-course{background:white;color:var(--mulberry)}
 .dessert,.dietary{background:var(--paper);color:var(--wine)}
 .dietary{padding:1.2rem var(--edge) 1.65rem;border-top:1px solid #832b4750}
 .meal-option{display:flex;gap:.7rem;padding:.7rem .5rem;border-top:1px solid currentColor;cursor:pointer}
 .meal-option input{margin:.22rem 0 0;align-self:start;accent-color:var(--mulberry);flex:none;width:1.1rem;height:1.1rem}
 .meal-option:has(:checked){background:#eed1db;color:var(--wine)}
-.starter .meal-option:has(:checked){background:#e7e6d4;color:var(--dark-olive)}
 .meal-content,.meal-description,.meal-translation{display:block}
 .meal-content strong{font-size:clamp(1.125rem,1rem + .5vw,1.35rem);font-weight:700}
 .meal-translation{margin-top:.25rem}
@@ -95,12 +93,14 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
 #rsvp .reply-intro {
   position: static;
   grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
-  margin-inline: clamp(.375rem, 1.5vw, 1rem);
-  margin-top: .65rem;
-  padding-bottom: 1.25rem;
-  background: var(--reply-pink);
+  padding-top: .9rem;
+  padding-bottom: .9rem;
+  background: #fffefa var(--reply-paper);
 }
-#rsvp .reply-intro h2 {text-shadow: none}
+#rsvp .reply-intro h2 {
+  color: #cf8c7d;
+  text-shadow: none;
+}
 #rsvp .reply-intro .editorial-photo {
   margin-top: .25rem;
   filter: grayscale(1);
@@ -109,7 +109,7 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
   inset: clamp(.85rem, 4vw, 1.6rem) auto auto var(--edge);
   width: clamp(2.65rem, 10vw, 4.6rem);
 }
-#rsvp #rsvp-desc, #rsvp .reply-intro .translated {color: white}
+#rsvp #rsvp-desc, #rsvp .reply-intro .translated {color: #443934}
 #rsvp .rsvp-fields {
   --reply-field-width: min(calc(100% - var(--edge) - var(--edge)), 43rem);
   margin: 0;
@@ -130,6 +130,7 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
   padding: 1.08rem max(var(--edge), calc((100% - 43rem) / 2));
   background: #fffefa var(--reply-paper);
   color: #414533;
+  border-bottom: clamp(.55rem, 3vw, .85rem) solid var(--reply-pink);
 }
 #rsvp #private-note::before,
 #rsvp #private-note::after {
@@ -139,7 +140,7 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
   width: var(--reply-field-width);
   transform: translateX(-50%);
   height: 1px;
-  background: #777e67;
+  background: #cf8c7d;
 }
 #rsvp #private-note::before {top: .62rem}
 #rsvp #private-note::after {bottom: .62rem}
@@ -158,7 +159,12 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
 
 /* The menu keeps its separate step and editorial layout. */
 #menu .menu-hero, #menu .guest-strip {background: var(--mulberry)}
-#menu .editorial h2 {text-shadow: none}
+#menu-heading {
+  padding: .95rem var(--edge) 0;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.04;
+}
+#menu-heading .translated {margin-top: .35rem}
 #menu .starter, #menu .dessert {
   background: white var(--reply-paper);
   color: var(--mulberry);

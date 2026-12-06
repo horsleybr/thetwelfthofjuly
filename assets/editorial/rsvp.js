@@ -62,7 +62,6 @@ function applyLanguage() {
     'label[for="guest"]':['Your name','Neved'],
     'label[for="attendance"]':['Will you be joining us?','Velünk ünnepelsz?'],
     '#child-note':['The children’s menu is still being finalised. Please check back before accepting for a child.','A gyermekmenü még készül. Kérjük, nézz vissza később.'],
-    '#menu-desc':['Select your starter, main and dessert.','Válassz előételt, főételt és desszertet.'],
     '#starter-legend':['Starter','Előétel'],
     '#course-legend':['Main course','Főétel'],
     '#dessert-legend':['Dessert','Desszert'],
