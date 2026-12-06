@@ -4,196 +4,312 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="image" href="assets/kelmarsh-poster.jpg" fetchpriority="high">
-<title>RSVP | Bethany &amp; Ryan</title>
+<link rel="preload" as="image" href="assets/landing-venue-mobile.jpg" media="(max-width:650px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/landing-venue.jpg" media="(min-width:651px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/ttf" href="assets/instrument-serif-normal.ttf" crossorigin>
+<title>Bethany &amp; Ryan’s wedding · Preview</title>
 <style>
-:root{--ink:#832B47;--paper:#fbf3ef;--pink:#E0AA9E;--green:#242820;--gold:#c1a477}*{box-sizing:border-box}body{margin:0;background:#E0AA9E url("assets/kelmarsh-poster.jpg") center/cover fixed;color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,input,select,textarea{font:inherit}video,.veil{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none} .veil{z-index:1;background:linear-gradient(90deg,#17171088,#17171035,#17171088)}main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:50px 20px}.panel{width:min(100%,510px);background:var(--paper);padding:40px 46px 32px;text-align:center;position:relative;box-shadow:0 14px 50px #0004;outline:1px solid var(--gold);outline-offset:-10px}.mono{font-size:37px;font-style:italic;letter-spacing:-5px;margin:0 0 18px}.mono span{font-size:23px;color:#a98264;letter-spacing:-1px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;line-height:1.6}.ornament{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:20px auto;width:150px}.ornament:before,.ornament:after{content:'';height:1px;background:var(--gold);flex:1}h1{color:var(--ink);font-size:clamp(43px,7vw,66px);letter-spacing:-.065em;font-weight:400;line-height:.98;margin:18px 0}h1 em{display:block;font-weight:400}h2{font-size:30px;font-weight:400;margin-bottom:8px}p{line-height:1.6}button{cursor:pointer;border:0;background:var(--ink);color:white;padding:14px 20px;min-height:48px;width:100%;letter-spacing:.05em}button:disabled{opacity:.55;cursor:not-allowed}button:hover{background:#472332}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #947b45;outline-offset:3px}.start{margin:18px 0 5px}.foot{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 0}form{text-align:left}label{display:block;font-size:15px;margin:18px 0 6px}select,input,textarea{width:100%;padding:12px;background:white;color:#4b2939;border:1px solid #c9b6ac;border-radius:0;min-height:46px}textarea{resize:vertical}fieldset{border:0;margin:0;padding:0}.back{background:transparent;color:var(--ink);font-size:14px;text-decoration:underline;padding:5px;min-height:35px}.demo{font:11px Arial,sans-serif;letter-spacing:.06em;color:#6a605a;background:#eee0c8;padding:9px;margin:14px 0;line-height:1.5}.motion{position:fixed;bottom:12px;right:12px;width:auto;padding:8px 12px;min-height:35px;background:#191913cc;font:12px Arial,sans-serif;z-index:3}.status{font-size:14px}.hidden,[hidden]{display:none!important}@media(max-width:550px){main{padding:24px 14px 55px}.panel{padding:32px 25px 25px}.mono{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){video{display:none}}
-.meal-detail{font-size:14px;line-height:1.4;margin:4px 0 0;overflow-wrap:anywhere;color:var(--ink)}
-
-.meal-group{margin:22px 0 0;padding:0;min-width:0}
-.meal-group legend{font-size:17px;font-weight:400;margin:0 0 9px;padding:0}
-.meal-options{display:grid;gap:8px;min-width:0}
-.meal-option{display:flex;align-items:flex-start;gap:11px;cursor:pointer;margin:0;padding:12px;border:1px solid #c9b6ac;background:white;color:#4b2939;border-radius:2px;line-height:1.4;min-width:0}
-.meal-option input[type=radio]{appearance:auto;accent-color:var(--ink);width:17px;height:17px;min-height:0;margin:3px 0 0;padding:0;flex:0 0 17px}
-.meal-content{min-width:0;flex:1;overflow-wrap:anywhere}
-.meal-content strong{display:block;font-weight:600;font-size:15px}
-.meal-description,.meal-translation{display:block;font-size:14px;margin-top:4px;white-space:normal}
-.meal-translation{border-top:1px solid #e5d8d3;margin-top:8px;padding-top:7px;font-style:italic}
-.meal-option:has(input:checked){border-color:var(--ink);background:#f7e9eb;box-shadow:inset 0 0 0 1px var(--ink)}
-.meal-option:focus-within{outline:2px solid #947b45;outline-offset:2px}
-
-.required-field::after{content:" *";color:var(--ink);font-weight:bold}
-.required-note{font-size:13px;color:var(--ink);margin:14px 0 6px}
-.meal-group.incomplete legend{color:#832B47;font-weight:600}
-.meal-group.incomplete .meal-option{border-color:#832B47}
-
-/* A translucent pink wash preserves detail in the monochrome venue film. */
-body[data-scene="venue"] .veil{background:linear-gradient(90deg,rgba(18,24,15,.18),rgba(18,24,15,.04),rgba(18,24,15,.18)),rgba(224,170,158,.40)}
-body[data-scene="food"] .veil{background:linear-gradient(90deg,#17171088,#17171035,#17171088)}
-body[data-scene="food"]{--ink:#6F633B;background-image:url("assets/poster.jpg")}
-body[data-scene="food"] select,body[data-scene="food"] textarea,body[data-scene="food"] .meal-option{color:var(--ink)}
-body[data-scene="food"] .meal-option:has(input:checked){background:#E8E8D3}
-body[data-scene="food"] button:hover:not(.back):not(.motion){background:#554B2C}
-body[data-scene="food"] .meal-group.incomplete legend{color:var(--ink)}
-body[data-scene="food"] .meal-group.incomplete .meal-option{border-color:var(--ink)}
-body[data-scene="food"] .demo{background:#E8E8D3;color:var(--ink)}
-body[data-scene="food"] .mono span{color:var(--ink)}
-.dashboard-link{display:inline-block;color:var(--ink);font:11px Arial,sans-serif;margin-top:16px;text-decoration:underline;text-underline-offset:3px;opacity:.8}
-.dashboard-link:hover,.dashboard-link:focus-visible{opacity:1}
-
-/* Preserve the original full-screen desktop treatment. On phones, place the
-   widescreen video above the form instead of hiding it behind the form. */
-#background-stage{display:contents}
-@media(max-width:650px){
-  html{scroll-padding-top:calc(min(56.25vw,240px) + 14px)}
-  body{background:#E0AA9E!important}
-  body[data-scene="food"]{background:#C3C495!important}
-  #background-stage{
-    display:block;position:sticky;top:0;z-index:4;width:100%;
-    height:min(56.25vw,240px);overflow:hidden;
-    background:#242820 url("assets/kelmarsh-poster.jpg") center/cover no-repeat;
-    box-shadow:0 3px 12px #0002;
-  }
-  body[data-scene="food"] #background-stage{background-image:url("assets/poster.jpg")}
-  #background-stage video,#background-stage .veil{position:absolute;inset:0;width:100%;height:100%}
-  #background-stage video{object-fit:contain;background:#242820}
-  body[data-scene="food"] #background-stage .veil{background:rgba(23,23,16,.10)}
-  #background-stage .motion{position:absolute;bottom:8px;right:8px;font-size:11px;padding:6px 9px;min-height:32px}
-  main{min-height:0;display:block;padding:12px 12px 32px}
-  .panel{width:min(100%,510px);margin:0 auto;padding:27px 24px 25px;box-shadow:0 4px 20px #0002}
-  .meal-option,.meal-group,select,textarea,button{scroll-margin-top:12px}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/instrument-serif-normal.ttf') format('truetype');
 }
-@media(max-width:650px) and (max-height:450px){
-  html{scroll-padding-top:12px}
-  #background-stage{position:relative}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/instrument-serif-italic.ttf') format('truetype');
+}
+:root {
+  --ink: #832B47;
+  --olive: #6F633B;
+  --paper: #FBF3EF;
+  --pink: #E0AA9E;
+  --pistachio: #C3C495;
+  --heading: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #353326;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button, select, textarea { min-height: 48px; }
+button {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--ink);
+  color: white;
+  font: 14px/1.4 Arial, sans-serif;
+}
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+h1, h2, h3, p { margin-top: 0; }
+p { line-height: 1.55; }
+[hidden], .hidden { display: none !important; }
+
+/* One decoded film supplies the full-screen landing and the mobile menu header. */
+#background-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #353326 url('assets/landing-venue.jpg') center/cover no-repeat;
+}
+#background-stage video, #background-stage .veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#background-stage video { object-fit: cover; object-position: 50% 50%; }
+.veil {
+  background:
+    linear-gradient(180deg, #15180f4d 0%, #15180f12 27%, #15180f80 57%, #15180fd9 100%),
+    rgba(111, 99, 59, .18);
+}
+body[data-scene='food'] { --ink: var(--olive); }
+body[data-scene='food'] #background-stage { background-image: url('assets/poster.jpg'); }
+body[data-scene='food'] .veil { background: #2424164d; }
+.site-imprint {
+  position: absolute;
+  z-index: 3;
+  top: max(24px, env(safe-area-inset-top));
+  left: clamp(24px, 5vw, 64px);
+  color: #fff;
+}
+.imprint-monogram { font: italic 43px/1 Georgia, serif; letter-spacing: -.09em; }
+#motion {
+  position: absolute;
+  z-index: 3;
+  top: max(19px, env(safe-area-inset-top));
+  right: clamp(20px, 5vw, 64px);
+  width: auto;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: #17180f40;
+  border: 1px solid #ffffff59;
+  border-radius: 24px;
+  color: #fff;
+  font: 11px/1.4 Arial, sans-serif;
+}
+#mobile-wallpaper { display: none; }
+main { position: relative; z-index: 2; min-height: 100svh; padding: 100px 24px 40px; }
+.panel {
+  width: min(100%, 570px);
+  margin: 0 auto;
+  padding: clamp(25px, 5vw, 48px);
+  background: var(--paper);
+  border-top: 4px solid var(--pink);
+  box-shadow: 0 12px 40px #15180f26;
+}
+.eyebrow { font: 10px/1.6 Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+h2 { margin: 12px 0; font: 400 clamp(44px, 8vw, 66px)/1 var(--heading); letter-spacing: -.025em; }
+
+/* The invitation opens directly over the film, with room left above the names. */
+body[data-view='welcome'] main, body[data-view='thanks'] main { padding: 0; }
+body[data-view='welcome'] .panel, body[data-view='thanks'] .panel {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+}
+#welcome, #thanks {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: max(116px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+#welcome h1 {
+  width: 100%;
+  margin: 0 0 26px;
+  font: 400 clamp(76px, 10vw, 150px)/.88 var(--heading);
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 24px #11150d26;
+}
+.name-line { display: inline; }
+.name-line + .name-line::before { content: ' '; }
+h1 em { display: block; font-weight: 400; }
+#welcome-date { margin: 0; font: 12px/1.6 Arial, sans-serif; letter-spacing: .1em; }
+.venue-name { display: block; margin-top: 4px; font: 10px/1.6 Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+#heading-hu { max-width: 28em; margin: -10px 0 19px; font: italic 23px/1.2 var(--heading); }
+#start {
+  width: min(100%, 380px);
+  margin-top: 25px;
+  padding: 17px 22px;
+  border-radius: 32px;
+  background: var(--paper);
+  color: #413b25;
+  font: 400 22px/1.15 var(--heading);
+  letter-spacing: -.01em;
+}
+#start:hover { background: #fff; }
+#welcome-status {
+  width: min(100%, 440px);
+  margin: 13px 0 0;
+  font: 12px/1.5 Arial, sans-serif;
+}
+#welcome-status:empty, #status:empty { display: none; }
+.dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 8px 0 -16px;
+  color: #fff;
+  font: 11px/1.4 Arial, sans-serif;
+  text-underline-offset: 4px;
 }
 
-/* On phones use the active header video's decoded frames as a second, ambient
-   background. The original HD video is still downloaded/decoded only once. */
-#mobile-wallpaper{display:none}
-@media(max-width:650px){
-  #mobile-wallpaper{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:#242820 url("assets/kelmarsh-poster.jpg") center/cover no-repeat}
-  body[data-scene="food"] #mobile-wallpaper{background-image:url("assets/poster.jpg")}
-  #mobile-wallpaper-canvas,#mobile-wallpaper .wallpaper-tint{position:absolute;inset:0;width:100%;height:100%}
-  #mobile-wallpaper-canvas{visibility:hidden}
-  #mobile-wallpaper-canvas.has-frame{visibility:visible}
-  #mobile-wallpaper .wallpaper-tint{background:linear-gradient(90deg,rgba(18,24,15,.18),rgba(18,24,15,.04),rgba(18,24,15,.18)),rgba(224,170,158,.40)}
-  body[data-scene="food"] #mobile-wallpaper .wallpaper-tint{background:rgba(23,23,16,.30)}
-  @media(prefers-reduced-motion:reduce){#mobile-wallpaper-canvas{display:none}}
+/* Keep complete dish descriptions visible and the entire row selectable. */
+#rsvp-desc { margin-bottom: 17px; font-size: 16px; }
+.demo { margin: 16px 0; padding: 10px 13px; background: #efdfd7; font: 13px/1.5 Arial, sans-serif; }
+.required-note { font: 12px/1.5 Arial, sans-serif; margin: 20px 0 14px; }
+.required-field::after { content: ' *'; }
+label[for] { display: block; margin: 19px 0 7px; line-height: 1.4; }
+select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b8a99a;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
 }
+textarea { resize: vertical; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#food { margin-top: 28px; }
+.menu-heading {
+  margin: 0 0 25px;
+  padding-top: 21px;
+  border-top: 2px solid var(--ink);
+  font: italic 400 clamp(37px, 7vw, 49px)/1.02 var(--heading);
+  letter-spacing: -.02em;
+}
+.meal-group { margin: 0 0 28px; }
+.meal-group legend, .details-heading {
+  padding: 0 0 9px;
+  font: 600 11px/1.5 Arial, sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.meal-options { display: grid; min-width: 0; border-top: 1px solid #6f633b80; }
+.meal-option {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 5px;
+  border-bottom: 1px solid #6f633b50;
+  cursor: pointer;
+}
+.meal-option input {
+  order: 1;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0 3px;
+  accent-color: var(--ink);
+}
+.meal-content { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.meal-content strong { display: block; font: 400 27px/1.08 var(--heading); }
+.meal-description, .meal-translation { display: block; margin-top: 6px; font: 14px/1.5 Georgia, serif; }
+.meal-translation { font-style: italic; }
+.meal-option:has(input:checked) { background: #e8e8d3; box-shadow: inset 3px 0 var(--ink); padding-left: 12px; }
+.meal-option:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.meal-group.incomplete .meal-options { outline: 1px solid var(--ink); }
+.details-heading { border-top: 1px solid #6f633b80; padding-top: 15px; margin-bottom: 5px; }
+#food label[for='diet'] { margin-top: 0; }
+body[data-scene='food'] .panel { border-top-color: var(--pistachio); }
+body[data-scene='food'] .demo { background: #e8e8d3; }
+#submit, #again { margin-top: 18px; }
+.back { min-height: 44px; margin-top: 7px; padding: 10px; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.status { font: 14px/1.5 Arial, sans-serif; }
+#status { margin: 19px 0 0; }
+#thanks { justify-content: center; }
+#thanks h2 { margin: 18px 0; font-size: clamp(70px, 13vw, 110px); }
+#thanks-desc { max-width: 29em; }
+#again, #finish { width: min(100%, 380px); }
+#finish { color: #fff; }
 
-/* Only phones use the invitation-cover and printed-menu layout. */
-.mobile-imprint,.menu-heading,.details-heading{display:none}
-@media (max-width:650px){
-  html{scroll-padding-top:14px}
-  #background-stage{
-    position:relative;z-index:2;height:auto;aspect-ratio:16/9;
-    box-shadow:none;border-bottom:1px solid rgba(255,255,255,.55)
+@media (max-width:650px) {
+  body[data-scene='venue'] #background-stage { background-image: url('assets/landing-venue-mobile.jpg'); }
+  #welcome h1 { font-size: clamp(64px, 21vw, 112px); margin-bottom: 24px; }
+  .name-line { display: block; }
+  .name-line + .name-line::before { content: none; }
+  h1 em { font-size: .92em; line-height: 1.02; }
+  #welcome, #thanks { padding-left: 24px; padding-right: 24px; }
+  body[data-view='rsvp'] #background-stage {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 16/9;
   }
-  #background-stage video{object-fit:cover}
-  .mobile-imprint{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-    position:absolute;z-index:2;inset:0 0 auto;padding:11px 18px 23px;
-    color:white;background:linear-gradient(#171510ba,transparent);
-    pointer-events:none
+  body[data-view='rsvp'] #background-stage .veil { background: #181b142b; }
+  body[data-view='rsvp'] .site-imprint { top: 15px; left: 24px; }
+  body[data-view='rsvp'] #motion { top: 10px; right: 17px; }
+  body[data-view='rsvp'] main { min-height: 0; padding: 0 12px 32px; }
+  .panel { padding: 28px 24px; }
+  #mobile-wallpaper {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: #353326 url('assets/landing-venue.jpg') center/cover no-repeat;
   }
-  .imprint-monogram{font:italic 27px/1 Georgia,serif;letter-spacing:-.09em}
-  .imprint-venue{font:10px/1.3 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
-  body[data-scene="food"] .imprint-venue{display:none}
-  #background-stage .motion{
-    inset:auto 8px 6px auto;min-height:44px;padding:0 10px;background:transparent;
-    color:white;text-shadow:0 1px 4px #000,0 0 7px #000;font:12px Arial,sans-serif
-  }
-  #background-stage .motion::before{content:'';position:absolute;inset:8px 0;z-index:-1;background:#201915b8;border:1px solid #ffffff6b}
-  main{padding:0 12px 32px;min-height:0}
-  .panel{
-    padding:clamp(23px,6vw,37px);margin:0 auto;max-width:560px;width:100%;
-    text-align:left;outline:0;border-top:4px solid var(--pink);
-    box-shadow:0 10px 30px #25151926
-  }
-  .panel > .mono,#welcome .ornament{display:none}
-  .eyebrow,.foot{font:10px/1.55 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-  #welcome h1{
-    margin:22px 0 20px;letter-spacing:-.073em;font-weight:400;
-    font-size:clamp(42px,13vw,78px);line-height:.95
-  }
-  #welcome h1 em{
-    margin:.03em 0 0 .68em;font-size:1.22em;line-height:.94;letter-spacing:-.065em
-  }
-  #heading-hu{font-size:21px;font-style:italic;margin:-4px 0 18px}
-  #welcome .venue-line{padding-top:15px;border-top:1px solid #832b4747}
-  #welcome-date{font-size:16px;line-height:1.5;margin:7px 0 0}
-  .start,#submit,#again{
-    font:600 15px/1.45 Arial,sans-serif;letter-spacing:.01em;padding:15px 17px;
-    min-height:50px;text-align:left
-  }
-  .start{margin:20px 0 0}
-  #welcome-status:empty,#status:empty{display:none}
-  .foot{margin-top:20px;text-transform:none;letter-spacing:0;font:italic 16px/1.5 Georgia,serif}
-  .dashboard-link,.back{min-height:44px;display:inline-flex;align-items:center}
-  .dashboard-link{margin:4px 0 -9px}
-  .back{justify-content:center;margin:5px 0 0;background:transparent}
-  .back:hover{background:transparent}
-  #rsvp h2,#thanks h2,#food .menu-heading{
-    display:block;font:italic 400 clamp(38px,11vw,65px)/1.05 Georgia,serif;
-    letter-spacing:-.055em;margin:12px 0
-  }
-  #rsvp-desc,#thanks-desc{font-size:16px;line-height:1.45;margin:0 0 15px}
-  #private-note,#child-note{font:14px/1.5 Georgia,serif;letter-spacing:0;text-align:left;padding:9px 13px}
-  .required-note{font:12px/1.5 Arial,sans-serif;margin:18px 0 14px}
-  label[for]{font:16px/1.4 Georgia,serif}
-  select,textarea{font-size:16px;color:var(--ink)}
-  #food{min-width:0;margin-top:28px}
-  body[data-scene="food"] .panel{border-top-color:#C3C495}
-  #food .menu-heading{margin:0 0 22px;padding-top:19px;border-top:2px solid var(--ink)}
-  .meal-group{margin:0 0 27px}
-  .meal-group legend,.details-heading{
-    font:600 12px/1.5 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;
-    margin:0;padding:0 0 8px
-  }
-  .meal-options{gap:0;border-top:1px solid #6f633b8c}
-  .meal-option{
-    align-items:center;gap:10px;padding:14px 4px;min-height:48px;border:0;
-    border-bottom:1px solid #6f633b55;border-radius:0;background:transparent
-  }
-  .meal-content{order:0}
-  .meal-option input[type=radio]{order:1;margin:0 4px;accent-color:var(--ink)}
-  .meal-content strong{font:400 clamp(19px,5vw,26px)/1.14 Georgia,serif;letter-spacing:-.025em}
-  .meal-description,.meal-translation{font:14px/1.5 Georgia,serif;margin-top:5px}
-  .meal-translation{font-style:italic}
-  body[data-scene="food"] .meal-option:has(input:checked){
-    background:#e7e7d4;box-shadow:inset 3px 0 var(--ink);padding-left:11px;
-    border-bottom-color:var(--ink)
-  }
-  .details-heading{display:block;border-top:1px solid #6f633b8c;padding-top:15px}
-  label[for="diet"]{margin:2px 0 8px}
-  #submit{margin-top:16px}
-  #thanks{padding:7px 0}
-  #thanks h2{font-size:clamp(43px,13vw,72px);margin:18px 0}
-  #thanks-desc{margin-bottom:22px}
+  body[data-view='welcome'] #mobile-wallpaper, body[data-view='thanks'] #mobile-wallpaper { display: none; }
+  body[data-scene='food'] #mobile-wallpaper { background-image: url('assets/poster.jpg'); }
+  #mobile-wallpaper-canvas, .wallpaper-tint { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #mobile-wallpaper-canvas { visibility: hidden; }
+  #mobile-wallpaper-canvas.has-frame { visibility: visible; }
+  .wallpaper-tint { background: rgba(111, 99, 59, .3); }
 }
-@media (max-width:650px) and (prefers-reduced-motion:no-preference){
-  .panel section:not([hidden]),#food:not([hidden]){
-    animation:invitation-arrives 240ms ease-out both
-  }
-  @keyframes invitation-arrives{from{transform:translateY(5px)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion: no-preference) {
+  .panel section:not([hidden]) { animation: invitation-entrance 300ms ease-out both; }
+  @keyframes invitation-entrance { from { opacity: .2; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  video, #mobile-wallpaper-canvas { display: none; }
 }
 </style>
 </head>
-<body data-scene="venue">
+<body data-scene="venue" data-view="welcome">
 <div id="mobile-wallpaper" aria-hidden="true">
   <canvas id="mobile-wallpaper-canvas"></canvas><div class="wallpaper-tint"></div>
 </div>
 <div id="background-stage">
-<video id="reel" autoplay muted loop playsinline preload="auto" poster="assets/kelmarsh-poster.jpg" aria-hidden="true"></video>
+<video id="reel" autoplay muted loop playsinline preload="auto" poster="assets/landing-venue.jpg" aria-hidden="true"></video>
 <script>
 /* Start the visible venue film as soon as its element is parsed, before RSVP setup. */
 (()=>{
   const v=document.getElementById('reel');
-  const phone=matchMedia('(max-width:650px)').matches;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sources=phone?['assets/kelmarsh-mobile.mp4','kelmarsh-mobile.mp4','assets/kelmarsh.mp4','kelmarsh.mp4']:['assets/kelmarsh.mp4','kelmarsh.mp4'];
+  const phone=matchMedia('(max-width:650px)').matches;
+  if(phone)v.poster='assets/landing-venue-mobile.jpg';
+  const sources=phone?['assets/landing-venue-mobile.mp4','assets/landing-venue.mp4','assets/kelmarsh-mobile.mp4']:['assets/landing-venue.mp4','assets/kelmarsh.mp4'];
   let i=0;
   v.defaultMuted=true;v.muted=true;v.playsInline=true;v.autoplay=!reduced;
   v.preload=reduced?'none':'auto';
@@ -204,24 +320,20 @@ body[data-scene="food"] .mono span{color:var(--ink)}
 </script>
 <video id="food-reel" muted loop playsinline preload="none" poster="assets/poster.jpg" aria-hidden="true" hidden></video>
 <div class="veil"></div>
-<div class="mobile-imprint" aria-hidden="true">
-  <span class="imprint-monogram">B&amp;R</span><span class="imprint-venue">Kelmarsh Hall</span>
 </div>
-<button id="motion" class="motion" type="button">Pause background</button>
+<div class="site-imprint" aria-label="Bethany and Ryan">
+  <span class="imprint-monogram" aria-hidden="true">B&amp;R</span>
 </div>
+<button id="motion" class="motion" type="button">Pause film</button>
 <main><article class="panel">
-<div class="mono" aria-label="Bethany and Ryan">B<span>&amp;</span>R</div>
 <section id="welcome">
-<div class="eyebrow" id="welcome-eyebrow">The wedding of Bethany &amp; Ryan</div>
-<h1>The Twelfth <em>of July</em></h1>
-<p id="heading-hu" hidden>Július tizenkettedike</p>
-<div class="ornament">◇</div>
-<div class="eyebrow venue-line">Kelmarsh Hall · Northamptonshire</div>
-<p id="welcome-date">Monday, 12 July 2027<br>We look forward to celebrating with you.</p>
-<button class="start" id="start">RSVP &amp; Menu Selection →</button>
-<p class="status" id="welcome-status" aria-live="polite"></p>
-<div class="foot" id="with-love">With love, Bethany &amp; Ryan</div>
-<a id="dashboard-link" class="dashboard-link" href="https://wedding-rsvp-dashboard.ryanhorsley6.workers.dev/" target="_blank" rel="noopener noreferrer">Couple’s private dashboard ↗</a>
+  <h1><span class="name-line">Bethany</span><span class="name-line">&amp; Ryan’s</span> <em>wedding</em></h1>
+  <p id="heading-hu" lang="hu" hidden>Bethany és Ryan esküvője</p>
+  <p id="welcome-date">Monday, 12 July 2027</p>
+  <span class="venue-name">Kelmarsh Hall</span>
+  <button class="start" id="start" type="button">RSVP &amp; Menu Selection →</button>
+  <p class="status" id="welcome-status" aria-live="polite"></p>
+  <a id="dashboard-link" class="dashboard-link" href="https://wedding-rsvp-dashboard.ryanhorsley6.workers.dev/" target="_blank" rel="noopener noreferrer">Couple’s private dashboard ↗</a>
 </section>
 <section id="rsvp" hidden>
 <div class="eyebrow">The Twelfth of July</div><h2>Kindly reply</h2>
@@ -272,7 +384,7 @@ function stopMirror(){
   if(mirrorRAF)cancelAnimationFrame(mirrorRAF);
   mirrorRAF=0;
 }
-function mirrorAllowed(){return mobileLayout.matches&&!reducedMotion.matches&&!document.hidden&&!!mirrorContext;}
+function mirrorAllowed(){return document.body.dataset.view==='rsvp'&&mobileLayout.matches&&!reducedMotion.matches&&!document.hidden&&!!mirrorContext;}
 function drawMirror(){
   if(!mirrorAllowed())return false;
   const active=currentVideo();
@@ -303,7 +415,7 @@ function refreshMirror(reset=false){
   if(!currentVideo().paused)mirrorRAF=requestAnimationFrame(mirrorTick);
 }
 function currentVideo(){return scene==='food'?foodVideo:video;}
-function updateMotionButton(){motion.textContent=currentVideo().paused?'Play background':'Pause background';}
+function updateMotionButton(){motion.textContent=currentVideo().paused?'Play film':'Pause film';}
 function playCurrent(){
   if(reducedMotion.matches||manualPaused)return;
   const active=currentVideo();
@@ -322,8 +434,8 @@ function syncBackground(){
   if(target==='food')initialiseFoodVideo();
   inactive.pause();inactive.hidden=true;
   active.hidden=false;
-  const expected=target==='food'?'assets/poster.jpg':'assets/kelmarsh-poster.jpg';
-  const fallback=target==='food'?'poster.jpg':'kelmarsh-poster.jpg';
+  const expected=target==='food'?'assets/poster.jpg':'assets/landing-venue.jpg';
+  const fallback=target==='food'?'poster.jpg':'landing-venue.jpg';
   const probe=new Image();
   probe.onerror=()=>{if(scene===target){active.poster=fallback;document.body.style.backgroundImage='url("'+fallback+'")';by('background-stage').style.backgroundImage='url("'+fallback+'")';wallpaper.style.backgroundImage='url("'+fallback+'")';}};
   probe.src=expected;
@@ -331,10 +443,57 @@ function syncBackground(){
   updateMotionButton();refreshMirror(true);
 }
 const API='https://wedding-rsvp-api.ryanhorsley6.workers.dev';
+const previewMode=location.protocol==='file:' || /(?:^|\/)preview(?:-[^/]*)?\.html$/i.test(location.pathname);
+const sampleHousehold={
+  "guests": [
+    {
+      "id": 1,
+      "full_name": "Sample adult one",
+      "is_child": false,
+      "completed": false
+    },
+    {
+      "id": 2,
+      "full_name": "Sample adult two",
+      "is_child": false,
+      "completed": false
+    },
+    {
+      "id": 3,
+      "full_name": "Sample child",
+      "is_child": true,
+      "completed": false
+    }
+  ],
+  "menu": {
+    "starter": [
+      "Sticky lamb meatballs, Puy lentils, sherry vinaigrette, mint, basil, apricot, pomegranate dressing",
+      "Home-smoked duck breast, mushroom ketchup, torched baby onions, pickled mushrooms, onion seed cracker",
+      "Leek and potato soup, crispy leeks (Ve)"
+    ],
+    "main_course": [
+      "Pan seared chicken supreme, roasted new potatoes, samphire, broad beans, baby onions, smoked bacon, crème fraiche",
+      "Feather blade of British beef, ‘bubble and squeak’, glazed carrot, tender stem broccoli, baby onions, lardons, chestnut mushrooms, red wine jus",
+      "Seared Scottish Salmon, cream-split dill sauce, champ potato cake, wilted cabbage"
+    ],
+    "dessert": [
+      "Raspberry and white chocolate cheesecake, meringue, raspberry gel, micro basil",
+      "Tiramisu, kirsch black cherries, cherry compote, cappuccino mousse"
+    ]
+  },
+  "language": "en",
+  "menu_hu": null,
+  "child_menu_ready": false
+};
+if(previewMode){
+  by('private-note').textContent='Design preview · Sample household. Try the complete form. Responses are not saved.';
+  by('submit').textContent='Preview my RSVP';
+  by('thanks-desc').textContent='Your preview RSVP is complete. No response has been saved.';
+}
 const fragment=location.hash.slice(1);
 const token=/^[A-Za-z0-9_-]{43}$/.test(fragment)?fragment:(new URLSearchParams(fragment).get('invite')||'');
 const tokenValid=/^[A-Za-z0-9_-]{43}$/.test(token);
-by('dashboard-link').hidden=tokenValid;
+by('dashboard-link').hidden=tokenValid||previewMode;
 if(/^https?:$/.test(location.protocol)){
   const clean=location.pathname+(tokenValid?'#'+token:'');
   if(location.search||location.hash!==(tokenValid?'#'+token:''))history.replaceState(null,'',clean);
@@ -346,10 +505,8 @@ function applyLanguage(){
   bilingual=household?.language==='en-hu';
   if(!bilingual)return;
   by('heading-hu').hidden=false;
-  setText('#welcome-eyebrow','The wedding of Bethany & Ryan','Bethany és Ryan esküvője');
-  setText('#welcome-date','Monday, 12 July 2027 · We look forward to celebrating with you.','2027. július 12., hétfő · Örömmel várunk az ünneplésre!');
+  setText('#welcome-date','Monday, 12 July 2027','2027. július 12., hétfő');
   setText('#start','RSVP & Menu Selection →','Visszajelzés és menüválasztás →');
-  setText('#with-love','With love, Bethany & Ryan','Szeretettel, Bethany és Ryan');
   setText('#rsvp h2','Kindly reply','Kérjük, jelezd vissza');
   setText('#rsvp-desc','Confirm your attendance and choose your wedding breakfast.','Jelezd, hogy részt veszel-e, és válaszd ki az esküvői menüdet.');
   setText('#private-note','Only guests listed on your private invitation can reply here.','Csak a meghívódon szereplő vendégek adhatnak visszajelzést.');
@@ -375,10 +532,12 @@ function applyLanguage(){
 }
 function show(id){
   ['welcome','rsvp','thanks'].forEach(x=>by(x).hidden=x!==id);
+  document.body.dataset.view=id;
   const focus=by(id).querySelector('h1,h2');
   focus.tabIndex=-1;focus.focus({preventScroll:true});
   syncBackground();
-  if(mobileLayout.matches)window.scrollTo(0,0);
+  window.scrollTo(0,0);
+  refreshMirror(true);
 }
 function update(){
   const yes=attendance.value==='yes';
@@ -418,6 +577,11 @@ function options(el,items,translations){
   });
 }
 async function api(path,payload={}){
+  if(previewMode){
+    if(path==='/api/household')return sampleHousehold;
+    if(path==='/api/rsvp')return {saved:true};
+    throw new Error('Unknown preview operation');
+  }
   const res=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,...payload}),cache:'no-store',referrerPolicy:'no-referrer'});
   const data=await res.json();
   if(!res.ok){const e=new Error(data.error||'Unable to process your request');e.status=res.status;throw e;}
@@ -440,7 +604,7 @@ function displayHousehold(){
 }
 async function openInvitation(){
   if(busy)return;
-  if(!tokenValid){by('welcome-status').textContent='Please scan the private QR code printed on your invitation to RSVP.';return;}
+  if(!tokenValid&&!previewMode){by('welcome-status').textContent='Please scan the private QR code printed on your invitation to RSVP.';return;}
   busy=true;start.disabled=true;by('again').disabled=true;
   by('welcome-status').textContent=t('Loading your invitation…','Meghívód betöltése…');
   try{
@@ -498,8 +662,8 @@ form.addEventListener('submit',async e=>{
     }
   }finally{busy=false;by('back').disabled=false;update();}
 });
-if(!tokenValid)by('welcome-status').textContent='Please use the QR code on your invitation to RSVP.';
-else {
+if(!tokenValid&&!previewMode)by('welcome-status').textContent='Please use the QR code on your invitation to RSVP.';
+else if(!previewMode){
   busy=true;start.disabled=true;
   api('/api/household').then(data=>{household=data;applyLanguage();})
   .catch(()=>{})
