@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>RSVP | Bethany &amp; Ryan</title>
-<link rel="stylesheet" href="assets/editorial/design.css?v=diet-child-4">
-<script src="assets/editorial/rsvp.js?v=diet-child-4" defer></script>
+<link rel="stylesheet" href="assets/editorial/design.css?v=drinks-5">
+<script src="assets/editorial/rsvp.js?v=drinks-5" defer></script>
 </head>
 <body>
 <main>
@@ -78,6 +78,13 @@
         <div class="meal-group dessert" role="group" aria-labelledby="dessert-legend"><h3 id="dessert-legend">Dessert</h3><div id="dessert" class="meal-options"></div></div>
         <div class="dietary">
           <h3 class="details-heading" id="details-heading">The finer details</h3>
+          <fieldset id="alcohol-options" aria-describedby="alcohol-help">
+            <legend id="alcohol-question">Will you be drinking alcohol at the wedding? *</legend>
+            <p class="notes" id="alcohol-help">This just helps us have the right drinks ready for you. Any answer is absolutely fine, and you’re welcome to change your mind on the day.</p>
+            <label><input type="radio" name="alcohol" value="yes" required><span id="alcohol-yes">Yes</span></label>
+            <label><input type="radio" name="alcohol" value="no" required><span id="alcohol-no">No</span></label>
+            <label><input type="radio" name="alcohol" value="undecided" required><span id="alcohol-undecided">I’ll decide on the day</span></label>
+          </fieldset>
           <fieldset id="diet-options"><legend id="diet-options-label">Dietary requirements — select all that apply (optional)</legend></fieldset><p class="notes" id="diet-help">Please describe any allergies or other needs below. Selecting a requirement does not confirm that a dish is suitable; we’ll discuss adjustments with the caterer.</p>
           <label class="field-label" for="diet">Dietary requirements or allergies (optional)</label>
           <textarea id="diet" maxlength="1000" rows="2" placeholder="Optional"></textarea>
