@@ -189,8 +189,8 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
   padding:0;margin:0;font-family:Cormorant,Georgia,serif;
   font-size:clamp(2rem,5.4vw,2.75rem);line-height:.95;
 }
-.heading-serif {display:block;font-family:Cormorant,Georgia,serif;font-weight:500}
-.heading-script {display:block;font-family:"Romance Delighter",Cormorant,serif;font-weight:400;font-size:1.3em;line-height:1.12}
+.heading-serif {display:inline;font-family:Cormorant,Georgia,serif;font-weight:500}
+.heading-script {display:inline;font-family:"Romance Delighter",Cormorant,serif;font-weight:400;font-size:1.3em;line-height:1.12}
 .step-hero .translated {font-size:1rem;line-height:1.15;margin-top:.3rem}
 #rsvp .step-hero .guest-strip, #menu .step-hero .guest-strip {
   display:block;padding:0;margin:0;background:transparent;
@@ -205,3 +205,7 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
 @media(min-width:40rem) {
   #rsvp .step-hero, #menu .step-hero {grid-template-rows:5rem 8rem 4rem}
 }
+
+/* Keep each English title together at every supported screen width. */
+#reply-heading, #menu-heading {white-space:nowrap;font-size:clamp(1.45rem,4.5vw,2.75rem)}
+.step-hero .translated {white-space:normal}
