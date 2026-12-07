@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>RSVP | Bethany &amp; Ryan</title>
-<link rel="stylesheet" href="assets/editorial/design.css?v=romance-paper-3">
-<script src="assets/editorial/rsvp.js?v=romance-paper-3" defer></script>
+<link rel="stylesheet" href="assets/editorial/design.css?v=diet-child-4">
+<script src="assets/editorial/rsvp.js?v=diet-child-4" defer></script>
 </head>
 <body>
 <main>
@@ -52,7 +52,8 @@
         <select id="guest" required><option value="">Please select</option></select>
         <label class="required-field field-label" for="attendance">Will you be joining us?</label>
         <select id="attendance" required><option value="">Please select</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select>
-        <p id="child-note" class="notes" hidden>The children’s menu is still being finalised. Please check back before accepting for a child.</p>
+        <p id="child-note" class="notes" hidden>Please confirm attendance now. We’ll contact you separately about the children’s food.</p>
+        <div id="child-diet-fields" hidden><label class="field-label" for="child-diet">Child’s dietary requirements or allergies (optional)</label><textarea id="child-diet" maxlength="1000" rows="3"></textarea></div>
         <div id="reply-status"></div>
         <button class="action" type="submit" id="reply-submit">Continue →</button>
         <button class="secondary" type="button" id="back">Return to welcome</button>
@@ -77,6 +78,7 @@
         <div class="meal-group dessert" role="group" aria-labelledby="dessert-legend"><h3 id="dessert-legend">Dessert</h3><div id="dessert" class="meal-options"></div></div>
         <div class="dietary">
           <h3 class="details-heading" id="details-heading">The finer details</h3>
+          <fieldset id="diet-options"><legend id="diet-options-label">Dietary requirements — select all that apply (optional)</legend></fieldset><p class="notes" id="diet-help">Please describe any allergies or other needs below. Selecting a requirement does not confirm that a dish is suitable; we’ll discuss adjustments with the caterer.</p>
           <label class="field-label" for="diet">Dietary requirements or allergies (optional)</label>
           <textarea id="diet" maxlength="1000" rows="2" placeholder="Optional"></textarea>
         </div>
