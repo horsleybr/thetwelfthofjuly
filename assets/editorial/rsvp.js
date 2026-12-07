@@ -68,6 +68,11 @@ function applyLanguage() {
     '#dessert-legend':['Dessert','Desszert'],
     '#details-heading':['The finer details','További tudnivalók'],
     'label[for="diet"]':['Dietary requirements or allergies (optional)','Étrendi igények vagy allergiák (nem kötelező)'],
+    '#alcohol-question':['Will you be drinking alcohol at the wedding? *','Fogsz alkoholt inni az esküvőn? *'],
+    '#alcohol-help':['This just helps us have the right drinks ready for you. Any answer is absolutely fine, and you’re welcome to change your mind on the day.','Ez csak abban segít, hogy megfelelő italokkal készüljünk neked. Bármelyik válasz teljesen rendben van, és aznap is nyugodtan meggondolhatod magad.'],
+    '#alcohol-yes':['Yes','Igen'],
+    '#alcohol-no':['No','Nem'],
+    '#alcohol-undecided':['I’ll decide on the day','Aznap döntöm el'],
     '#diet-options-label':['Dietary requirements — select all that apply (optional)','Étrendi igények – több is választható (nem kötelező)'],
     '#diet-help':['Please describe any allergies or other needs below. Selecting a requirement does not confirm that a dish is suitable; we’ll discuss adjustments with the caterer.','Írd le az allergiákat és egyéb igényeket. Az étel megfelelőségét a vendéglátóval egyeztetjük.'],
     'label[for="child-diet"]':['Child’s dietary requirements or allergies (optional)','A gyermek étrendi igényei vagy allergiái (nem kötelező)'],
@@ -170,6 +175,7 @@ menuBack.onclick = () => { setStatus(); show('rsvp'); };
 guest.addEventListener('change', () => {
   food.querySelectorAll('input:checked').forEach(input => { input.checked = false; });
   food.querySelectorAll('.incomplete').forEach(group => group.classList.remove('incomplete'));
+  by('alcohol-options').querySelectorAll('input').forEach(el => el.checked = false);
   by('diet').value = '';
   by('child-diet').value = '';
   by('diet-options').querySelectorAll('input').forEach(el => el.checked = false);
@@ -201,12 +207,18 @@ form.addEventListener('submit', async e => {
     form.reportValidity();
     return;
   }
+  const alcohol = by('alcohol-options').querySelector('input:checked')?.value || '';
+  if (yes && !member.is_child && !alcohol) {
+    setStatus('Please choose a drinks preference — deciding on the day is absolutely fine.','Kérjük, válassz az italokkal kapcsolatos lehetőségek közül – az is rendben van, ha aznap döntesz.');
+    by('alcohol-options').querySelector('input').reportValidity();
+    return;
+  }
   const dietary = childPending ? by('child-diet').value : [...by('diet-options').querySelectorAll('input:checked')].map(el => el.value).concat(by('diet').value.trim()).filter(Boolean).join('; ');
   if (yes && dietary.length > 1000) { setStatus('Please shorten your dietary details to 1,000 characters.','Kérjük, rövidítsd az étrendi adatokat 1000 karakterre.'); return; }
   const mealsNeeded = yes && !childPending;
   const payload = {guest_id:member.id,attending:yes,starter:mealsNeeded?selectedMeal('starter'):null,
     main_course:mealsNeeded?selectedMeal('course'):null,dessert:mealsNeeded?selectedMeal('dessert'):null,
-    dietary_requirements:yes?dietary:''};
+    dietary_requirements:yes?dietary:'',alcohol_preference:yes&&!member.is_child?alcohol:null};
   busy = true;
   guest.disabled = attendance.disabled = true;
   update();
