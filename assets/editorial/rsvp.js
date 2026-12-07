@@ -41,8 +41,9 @@ function update() {
   const pending = Boolean(accepts && selectedGuest()?.is_child && !household?.child_menu_ready);
   food.disabled = view !== 'menu';
   by('child-note').hidden = !pending;
-  replySubmit.disabled = busy || pending || !remaining();
-  replySubmit.textContent = !attendance.value ? t('Continue →','Tovább →') : accepts
+  by('child-diet-fields').hidden = !pending;
+  replySubmit.disabled = busy || !remaining();
+  replySubmit.textContent = !attendance.value ? t('Continue →','Tovább →') : accepts && !pending
     ? t('Continue to menu →','Tovább az étlaphoz →') : t('Submit my RSVP','Visszajelzés elküldése');
   submit.disabled = busy || view !== 'menu' || !selectedGuest() || pending;
   menuBack.disabled = busy;
@@ -61,12 +62,15 @@ function applyLanguage() {
     '#required-note':['Fields marked * are required.','A *-gal jelölt mezők kitöltése kötelező.'],
     'label[for="guest"]':['Your name','Neved'],
     'label[for="attendance"]':['Will you be joining us?','Velünk ünnepelsz?'],
-    '#child-note':['The children’s menu is still being finalised. Please check back before accepting for a child.','A gyermekmenü még készül. Kérjük, nézz vissza később.'],
+    '#child-note':['Please confirm attendance now. We’ll contact you separately about the children’s food.','Most jelezd a részvételt. A gyermekmenüről külön egyeztetünk.'],
     '#starter-legend':['Starter','Előétel'],
     '#course-legend':['Main course','Főétel'],
     '#dessert-legend':['Dessert','Desszert'],
     '#details-heading':['The finer details','További tudnivalók'],
     'label[for="diet"]':['Dietary requirements or allergies (optional)','Étrendi igények vagy allergiák (nem kötelező)'],
+    '#diet-options-label':['Dietary requirements — select all that apply (optional)','Étrendi igények – több is választható (nem kötelező)'],
+    '#diet-help':['Please describe any allergies or other needs below. Selecting a requirement does not confirm that a dish is suitable; we’ll discuss adjustments with the caterer.','Írd le az allergiákat és egyéb igényeket. Az étel megfelelőségét a vendéglátóval egyeztetjük.'],
+    'label[for="child-diet"]':['Child’s dietary requirements or allergies (optional)','A gyermek étrendi igényei vagy allergiái (nem kötelező)'],
     '#back':['Return to welcome','Vissza a kezdőlapra'],
     '#menu-back':['← Back to RSVP','Vissza a visszajelzéshez'],
     '#submit':['Submit my RSVP','Visszajelzés elküldése'],
@@ -122,6 +126,7 @@ function displayHousehold() {
     option.disabled = Boolean(g.completed);
     guest.add(option);
   });
+  renderDietOptions();
   options('starter',household.menu.starter,household.menu_hu?.starter);
   options('course',household.menu.main_course,household.menu_hu?.main_course);
   options('dessert',household.menu.dessert,household.menu_hu?.dessert);
@@ -166,6 +171,8 @@ guest.addEventListener('change', () => {
   food.querySelectorAll('input:checked').forEach(input => { input.checked = false; });
   food.querySelectorAll('.incomplete').forEach(group => group.classList.remove('incomplete'));
   by('diet').value = '';
+  by('child-diet').value = '';
+  by('diet-options').querySelectorAll('input').forEach(el => el.checked = false);
   setStatus();
   update();
 });
@@ -181,22 +188,25 @@ form.addEventListener('submit', async e => {
     if (view === 'rsvp') (member ? attendance : guest).reportValidity();
     return;
   }
-  if (yes && member.is_child && !household.child_menu_ready) return;
-  if (view === 'rsvp' && yes) {
+  const childPending = Boolean(yes && member.is_child && !household.child_menu_ready);
+  if (view === 'rsvp' && yes && !childPending) {
     by('menu-guest').textContent = t('Menu choices for '+member.full_name,'Menüválasztás – '+member.full_name);
     setStatus();
     show('menu');
     return;
   }
-  if (yes && mealIds.some(id => !selectedMeal(id))) {
+  if (yes && !childPending && mealIds.some(id => !selectedMeal(id))) {
     mealIds.forEach(id => by(id).closest('.meal-group')?.classList.toggle('incomplete',!selectedMeal(id)));
     setStatus('Please choose a starter, main course and dessert.','Kérjük, válassz előételt, főételt és desszertet.');
     form.reportValidity();
     return;
   }
-  const payload = {guest_id:member.id,attending:yes,starter:yes?selectedMeal('starter'):null,
-    main_course:yes?selectedMeal('course'):null,dessert:yes?selectedMeal('dessert'):null,
-    dietary_requirements:yes?by('diet').value:''};
+  const dietary = childPending ? by('child-diet').value : [...by('diet-options').querySelectorAll('input:checked')].map(el => el.value).concat(by('diet').value.trim()).filter(Boolean).join('; ');
+  if (yes && dietary.length > 1000) { setStatus('Please shorten your dietary details to 1,000 characters.','Kérjük, rövidítsd az étrendi adatokat 1000 karakterre.'); return; }
+  const mealsNeeded = yes && !childPending;
+  const payload = {guest_id:member.id,attending:yes,starter:mealsNeeded?selectedMeal('starter'):null,
+    main_course:mealsNeeded?selectedMeal('course'):null,dessert:mealsNeeded?selectedMeal('dessert'):null,
+    dietary_requirements:yes?dietary:''};
   busy = true;
   guest.disabled = attendance.disabled = true;
   update();
@@ -207,6 +217,9 @@ form.addEventListener('submit', async e => {
     member.completed = 1;
     by('again').hidden = !remaining();
     setStatus();
+    by('thanks-desc').textContent = childPending
+      ? t('Your child’s attendance has been confirmed. We’ll contact you separately about their food.','A gyermek részvételét rögzítettük. Az étkezésről külön egyeztetünk.')
+      : t('Your RSVP has been received. Thank you for letting us know.','Megkaptuk a visszajelzésed. Köszönjük!');
     show('thanks');
   } catch (e) {
     if (e.status === 409) {
@@ -257,3 +270,13 @@ for (const film of films) {
 reduced.addEventListener?.('change',syncFilm);
 document.addEventListener('visibilitychange',syncFilm);
 syncFilm();
+
+function renderDietOptions() {
+  const group = by('diet-options');
+  group.querySelectorAll('label').forEach(el => el.remove());
+  for (const [en,hu] of [['Vegetarian','Vegetáriánus'],['Vegan','Vegán'],['Halal','Halal'],['Gluten-free','Gluténmentes'],['Dairy-free','Tejmentes']]) {
+    const label=document.createElement('label'), input=document.createElement('input');
+    input.type='checkbox';input.value=en;
+    label.append(input,document.createTextNode(t(en,hu)));group.append(label);
+  }
+}
