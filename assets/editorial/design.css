@@ -83,79 +83,30 @@ textarea{resize:vertical}
   background: #fffefa;
 }
 body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffefa}
-#rsvp {
-  position: relative;
-  --reply-pink: #E2B3A9;
-  --reply-sage: #959B83;
-  background-image: var(--reply-paper);
-}
-#rsvp > .media video {filter: none}
-#rsvp .reply-intro {
-  position: static;
-  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
-  padding-top: .9rem;
-  padding-bottom: .9rem;
-  background: #fffefa var(--reply-paper);
-}
-#rsvp .reply-intro h2 {
-  color: #cf8c7d;
-  text-shadow: none;
-}
-#rsvp .reply-intro .editorial-photo {
-  margin-top: .25rem;
-  filter: grayscale(1);
-}
+#rsvp {--reply-green:#535b44;--pistachio:#959b83}
+#rsvp > .media video {filter:none}
 #rsvp .reply-mark {
-  inset: clamp(.85rem, 4vw, 1.6rem) auto auto var(--edge);
-  width: clamp(2.65rem, 10vw, 4.6rem);
+  position:absolute;inset:1rem auto auto var(--edge);
+  width:clamp(2.65rem,10vw,4.6rem);z-index:1;
 }
-#rsvp #rsvp-desc, #rsvp .reply-intro .translated {color: #443934}
+#rsvp .reply-hero, #rsvp .guest-strip {
+  background:var(--pistachio);color:white;
+}
 #rsvp .rsvp-fields {
-  --reply-field-width: min(calc(100% - var(--edge) - var(--edge)), 43rem);
-  margin: 0;
-  max-width: none;
-  padding: 0 0 1.35rem;
-  background: var(--reply-sage) url("green-back.png") center / 100% 100% no-repeat;
-  color: white;
-}
-#rsvp .rsvp-fields > * {
-  display: block;
-  width: var(--reply-field-width);
-  margin-inline: auto;
+  margin:0;max-width:none;padding:1rem var(--edge) 1.5rem;
+  background:white var(--reply-paper);color:var(--reply-green);
 }
 #rsvp #private-note {
-  position: relative;
-  margin: 0;
-  width: 100%;
-  padding: 1.08rem max(var(--edge), calc((100% - 43rem) / 2));
-  background: #fffefa var(--reply-paper);
-  color: #414533;
-  border-bottom: clamp(.55rem, 3vw, .85rem) solid var(--reply-pink);
+  margin:0 0 .65rem;padding-bottom:.65rem;
+  border-bottom:1px solid #959b8380;
 }
-#rsvp #private-note::before,
-#rsvp #private-note::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: var(--reply-field-width);
-  transform: translateX(-50%);
-  height: 1px;
-  background: #cf8c7d;
-}
-#rsvp #private-note::before {top: .62rem}
-#rsvp #private-note::after {bottom: .62rem}
-#rsvp #required-note {margin-top: .9rem}
 #rsvp select {
-  background: #f5f5f0;
-  border-color: #737963;
-  color: #252b20;
+  background:#fffefa;border-color:#959b83;color:var(--reply-green);
 }
 #rsvp #reply-submit {
-  margin-top: 1rem;
-  background: #535b44;
-  color: white;
+  margin-top:1rem;background:var(--reply-green);color:white;
 }
-#rsvp .rsvp-spacer {display: none}
+#rsvp .rsvp-spacer {display:none}
 
 /* The menu keeps its separate step and editorial layout. */
 #menu .menu-hero, #menu .guest-strip {background: var(--mulberry)}
@@ -176,4 +127,38 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
 #menu .meal-option:has(:checked) {
   background: #ecd8de;
   color: var(--wine);
+}
+
+
+/* Romance headings, with generous room for the script's ascenders. */
+#reply-heading, #menu-heading, #menu .meal-group h3, #menu .details-heading {
+  font-family:"Romance Delighter",Cormorant,serif;
+  font-weight:400;line-height:1.18;text-shadow:none;
+}
+#reply-heading, #menu-heading {
+  padding:1rem var(--edge) .15rem;
+  font-size:clamp(2.5rem,7vw,3.75rem);
+}
+#menu .meal-group h3, #menu .details-heading {
+  font-size:clamp(2.8rem,7vw,4rem);margin-bottom:.7rem;
+}
+.translated {font-family:Cormorant,Georgia,serif}
+#rsvp .guest-strip {padding-top:.5rem;padding-bottom:1rem}
+
+/* Desktop: use the existing active film once, behind the paper form.
+   Mobile retains the film at the top of each step. */
+@media(min-width:64rem) {
+  #form {padding:4rem 1.5rem;min-height:100vh}
+  #form:has(#rsvp[hidden]):has(#menu[hidden]) {display:none}
+  #rsvp.frame, #menu.frame {
+    position:relative;isolation:isolate;max-width:44rem;
+    background:transparent;
+  }
+  #rsvp > .media, #menu > .media {
+    position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;
+    aspect-ratio:auto;
+  }
+  #rsvp > .media .motion, #menu > .media .motion {
+    position:fixed;right:1rem;top:1rem;
+  }
 }
