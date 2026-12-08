@@ -129,7 +129,6 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
   color: var(--wine);
 }
 
-
 /* Romance headings, with generous room for the script's ascenders. */
 #reply-heading, #menu-heading, #menu .meal-group h3, #menu .details-heading {
   font-family:"Romance Delighter",Cormorant,serif;
@@ -177,7 +176,7 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
 
 /* One shared composition keeps both coloured headers aligned. */
 #rsvp .step-hero, #menu .step-hero {
-  display:grid;grid-template-rows:4.75rem 8rem 6rem;
+  display:grid;grid-template-rows:4.75rem 4.25rem 3.5rem;
   justify-items:center;align-items:center;
   padding:1.1rem var(--edge) .7rem;text-align:center;
   color:white;
@@ -203,9 +202,20 @@ body:has(#rsvp:not([hidden])), body:has(#menu:not([hidden])) {background: #fffef
   filter:brightness(0) invert(1);
 }
 @media(min-width:40rem) {
-  #rsvp .step-hero, #menu .step-hero {grid-template-rows:5rem 8rem 4rem}
+  #rsvp .step-hero, #menu .step-hero {grid-template-rows:5rem 6.5rem 3.75rem}
 }
 
 /* Keep each English title together at every supported screen width. */
 #reply-heading, #menu-heading {white-space:nowrap;font-size:clamp(1.45rem,4.5vw,2.75rem)}
 .step-hero .translated {white-space:normal}
+
+/* Larger mobile titles and compact spacing, with room for translations. */
+@media(max-width:63.999rem) {
+  #reply-heading, #menu-heading {font-size:clamp(1.7rem,8.8vw,2.75rem)}
+}
+@media(max-width:39.999rem) {
+  #rsvp .step-hero:has(.translated:not([hidden])),
+  #menu .step-hero:has(.translated:not([hidden])) {
+    grid-template-rows:4.75rem 5.25rem 6rem;
+  }
+}
